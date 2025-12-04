@@ -1,0 +1,3068 @@
+İçeriğe geç
+Sohbet geçmişi
+
+
+
+
+
+Ekip üyelerini davet et
+Şunu dedin:
+# Dijital Katalog Uygulaması - Detaylı Teknik Prompt Dökümanı.pdf
+PDF
+💡 Consejo- La clave para sacar el máximo provecho a ChatGPT está en saber formular bien los prompts (1).pdf
+PDF
+💡 Consejo- La clave para sacar el máximo provecho a ChatGPT está en saber formular bien los prompts.pdf
+PDF
+Katalog orımy.pdf
+PDF
+# NURTEN 2026 LUXURY COLLECTION.pdf
+PDF
+Dijital Katalog Uygulaması - Detaylı Teknik Prompt Dökümanı
+
+🎯 1. XR/AR/VR SİSTEMİ
+
+AR Try-On Engine Prompt:
+
+Create advanced AR jewelry try-on system with following specifications:  
+  
+TECHNICAL STACK:  
+- WebXR API + AR.js framework  
+- Three.js for 3D rendering  
+- MediaPipe for hand/face tracking  
+- TensorFlow.js for ML processing  
+  
+FEATURES:  
+1. Face Detection & Tracking:  
+   - 468-point facial landmark detection  
+   - Real-time head pose estimation  
+   - Automatic jewelry scaling based on face dimensions  
+   - Occlusion handling for realistic placement  
+  
+2. Hand Tracking:  
+   - 21-point hand landmark detection  
+   - Ring size estimation from finger width  
+   - Bracelet wrapping simulation  
+   - Natural hand movement following  
+  
+3. Jewelry Rendering:  
+   - PBR (Physically Based Rendering) materials  
+   - Environment mapping for reflections  
+   - Subsurface scattering for gemstones  
+   - Shadow casting on skin surface  
+  
+4. Lighting System:  
+   - Auto-detect ambient lighting from camera  
+   - Dynamic IBL (Image-Based Lighting)  
+   - Specular highlights on metal surfaces  
+   - Gem fire simulation based on light direction  
+  
+5. Performance:  
+   - 60 FPS minimum on mobile devices  
+   - < 200ms latency for tracking  
+   - Progressive loading for 3D assets  
+   - Optimized mesh topology (< 50k polygons)  
+  
+IMPLEMENTATION CODE:  
+- Initialize ARCore/ARKit for native apps  
+- Use WebGL 2.0 for web implementation  
+- Implement frustum culling for optimization  
+- Add gesture controls: pinch-to-zoom, rotate, reposition
+
+
+---
+
+🔮 2. HOLOGRAM & 3D VİZYON
+
+Holographic Display System Prompt:
+
+Design holographic UI system with volumetric rendering:  
+  
+VISUAL EFFECTS:  
+1. Hologram Shader:  
+   - Scan line animation (vertical sweep)  
+   - RGB chromatic aberration  
+   - Fresnel edge glow effect  
+   - Flickering/glitch simulation  
+   - Transparency gradient (0.7-0.9 alpha)  
+  
+2. Particle System:  
+   - 10,000+ diamond particles  
+   - Perlin noise movement pattern  
+   - Attraction/repulsion physics  
+   - Bloom post-processing effect  
+   - Trail rendering for motion  
+  
+3. Ray Tracing Implementation:  
+   - Path tracing for global illumination  
+   - Caustics simulation for refraction  
+   - Dispersion effect for rainbow colors  
+   - Depth of field for focus  
+   - Motion blur for realism  
+  
+4. 360° Product Viewer:  
+   - Spherical coordinate system  
+   - Inertial rotation (momentum-based)  
+   - Multi-touch gesture support  
+   - Automatic rotation animation (30 RPM)  
+   - Snap-to-angle positioning (45° increments)  
+  
+CSS/SHADER CODE:  
+glsl  
+// Hologram Vertex Shader  
+varying vec2 vUv;  
+uniform float time;  
+void main() {  
+  vUv = uv;  
+  vec3 pos = position;  
+  pos.y += sin(pos.x * 10.0 + time) * 0.1;  
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);  
+}  
+  
+// Hologram Fragment Shader  
+uniform float time;  
+uniform vec3 color;  
+varying vec2 vUv;  
+void main() {  
+  float scanline = sin(vUv.y * 100.0 + time * 5.0) * 0.5 + 0.5;  
+  float edge = pow(1.0 - abs(vUv.x - 0.5) * 2.0, 3.0);  
+  vec3 hologram = color * scanline * edge;  
+  gl_FragColor = vec4(hologram, 0.8);  
+}
+
+---  
+  
+## 🤖 **3. YAPAY ZEKA SİSTEMİ**  
+  
+### AI Recommendation Engine Prompt:
+
+Build AI-powered recommendation system:
+
+MACHINE LEARNING MODELS:
+
+1. Computer Vision Model:
+
+Facial feature analysis (face shape, skin tone, eye color)
+
+Style classification from uploaded photos
+
+Color palette extraction
+
+Occasion detection (formal/casual/wedding)
+
+
+
+2. Collaborative Filtering:
+
+User-based similarity matrix
+
+Item-based similarity calculation
+
+Matrix factorization (SVD)
+
+Deep learning embeddings
+
+
+
+3. Natural Language Processing:
+
+Sentiment analysis on reviews
+
+Chatbot with GPT-4 integration
+
+Voice command recognition
+
+Multi-language support (10+ languages)
+
+
+
+
+IMPLEMENTATION:
+
+import tensorflow as tf  
+from transformers import pipeline  
+  
+class JewelryRecommender:  
+    def __init__(self):  
+        self.vision_model = tf.keras.models.load_model('jewelry_classifier.h5')  
+        self.nlp_pipeline = pipeline('text-generation', model='gpt-4')  
+          
+    def analyze_face(self, image):  
+        # Face shape detection  
+        features = self.vision_model.predict(image)  
+        face_shape = self.classify_shape(features)  
+        skin_tone = self.detect_skin_tone(image)  
+          
+        # Recommendation logic  
+        if face_shape == 'oval':  
+            return self.get_universal_styles()  
+        elif face_shape == 'round':  
+            return self.get_elongating_styles()  
+              
+    def chatbot_response(self, query):  
+        context = f"Luxury jewelry assistant: {query}"  
+        response = self.nlp_pipeline(context, max_length=200)  
+        return response[0]['generated_text']
+
+---  
+  
+## 💎 **4. FİZİK SİMÜLASYONU**  
+  
+### Gemstone Physics Engine Prompt:
+
+Create realistic gemstone physics simulation:
+
+OPTICAL PHYSICS:
+
+1. Refraction Index:
+
+Diamond: 2.417
+
+Ruby: 1.762-1.770
+
+Emerald: 1.576-1.582
+
+Implement Snell's Law calculation
+
+
+
+2. Dispersion Effect:
+
+Wavelength-dependent refraction
+
+RGB color separation (fire effect)
+
+Abbe number consideration
+
+Spectral rendering
+
+
+
+3. Light Path Tracing:
+
+Entry point detection
+
+Internal reflection calculation
+
+Exit point determination
+
+Intensity attenuation
+
+
+
+4. Brilliance Simulation:
+
+Cut quality impact
+
+Facet angle optimization
+
+Crown/pavilion interaction
+
+Scintillation pattern
+
+
+
+
+SHADER IMPLEMENTATION:
+
+// Diamond Refraction Shader  
+uniform vec3 lightPosition;  
+uniform float refractionIndex;  
+varying vec3 vNormal;  
+varying vec3 vViewPosition;  
+  
+vec3 calculateRefraction(vec3 incident, vec3 normal, float eta) {  
+  float cosI = -dot(normal, incident);  
+  float sinT2 = eta * eta * (1.0 - cosI * cosI);  
+    
+  if (sinT2 > 1.0) return reflect(incident, normal);  
+    
+  float cosT = sqrt(1.0 - sinT2);  
+  return eta * incident + (eta * cosI - cosT) * normal;  
+}  
+  
+void main() {  
+  vec3 incident = normalize(vViewPosition);  
+  vec3 normal = normalize(vNormal);  
+    
+  // RGB dispersion  
+  vec3 refrR = calculateRefraction(incident, normal, 2.410);  
+  vec3 refrG = calculateRefraction(incident, normal, 2.417);  
+  vec3 refrB = calculateRefraction(incident, normal, 2.424);  
+    
+  vec3 color = vec3(  
+    texture2D(envMap, refrR).r,  
+    texture2D(envMap, refrG).g,  
+    texture2D(envMap, refrB).b  
+  );  
+    
+  gl_FragColor = vec4(color, 1.0);  
+}
+
+---  
+  
+## 🔐 **5. BİYOMETRİK GÜVENLİK**  
+  
+### Biometric Authentication System Prompt:
+
+Implement multi-factor biometric security:
+
+AUTHENTICATION LAYERS:
+
+1. Fingerprint Recognition:
+
+Capacitive touch sensor integration
+
+Ridge pattern analysis (minutiae extraction)
+
+99.99% accuracy threshold
+
+Anti-spoofing (liveness detection)
+
+Encrypted template storage
+
+
+
+2. Face ID System:
+
+3D depth mapping (30,000+ points)
+
+Infrared illumination
+
+Attention detection
+
+Anti-spoofing (video replay prevention)
+
+Works in darkness
+
+
+
+3. Voice Biometrics:
+
+Voiceprint analysis
+
+Mel-frequency cepstral coefficients
+
+Speaker verification
+
+Noise cancellation
+
+Multi-phrase authentication
+
+
+
+
+SECURITY PROTOCOL:
+
+class BiometricAuth {  
+  async authenticateUser() {  
+    try {  
+      // WebAuthn API for fingerprint  
+      const credential = await navigator.credentials.get({  
+        publicKey: {  
+          challenge: this.generateChallenge(),  
+          rpId: 'nurtenjeweldiamond.store',  
+          userVerification: 'required',  
+          timeout: 60000  
+        }  
+      });  
+        
+      // Verify on server  
+      const verified = await this.verifyCredential(credential);  
+        
+      if (verified) {  
+        // Grant access to digital vault  
+        this.unlockSmartLock();  
+        this.enableGPSTracking();  
+      }  
+        
+      return verified;  
+    } catch (error) {  
+      console.error('Biometric auth failed:', error);  
+      return false;  
+    }  
+  }  
+    
+  async enrollFingerprint() {  
+    const credential = await navigator.credentials.create({  
+      publicKey: {  
+        rp: { name: 'NURTEN Diamond Catalog' },  
+        user: {  
+          id: this.getUserId(),  
+          name: this.getUserEmail(),  
+          displayName: this.getUserName()  
+        },  
+        challenge: this.generateChallenge(),  
+        pubKeyCredParams: [  
+          { type: 'public-key', alg: -7 },  // ES256  
+          { type: 'public-key', alg: -257 } // RS256  
+        ],  
+        authenticatorSelection: {  
+          authenticatorAttachment: 'platform',  
+          userVerification: 'required'  
+        }  
+      }  
+    });  
+      
+    await this.storeCredential(credential);  
+  }  
+}
+
+---  
+  
+## 📡 **6. IoT & AKILLI TAKİP**  
+  
+### GPS Tracking & Smart Lock Prompt:
+
+Build IoT ecosystem for jewelry tracking:
+
+HARDWARE INTEGRATION:
+
+1. GPS Module:
+
+Multi-GNSS (GPS, GLONASS, Galileo, BeiDou)
+
+Accuracy: ±2.5 meters
+
+Update frequency: 1 Hz
+
+Low-power mode (30-day battery)
+
+Geofencing alerts
+
+
+
+2. NFC/RFID:
+
+Frequency: 13.56 MHz (NFC Type A)
+
+Read range: 0-10 cm
+
+Encrypted data transmission
+
+Unique identifier (UID)
+
+ISO 14443 compliant
+
+
+
+3. Smart Lock:
+
+Motorized deadbolt (servo motor)
+
+Bluetooth 5.0 LE connection
+
+USB-C rechargeable (2000mAh)
+
+OLED display (128×64px)
+
+Tamper detection accelerometer
+
+
+
+4. Blockchain Integration:
+
+Ethereum smart contracts
+
+NFT certificate minting
+
+Immutable ownership records
+
+Transfer history tracking
+
+Provenance verification
+
+
+
+
+MOBILE APP CODE:
+
+import CoreLocation  
+import CoreNFC  
+  
+class JewelryTracker: NSObject, CLLocationManagerDelegate {  
+    let locationManager = CLLocationManager()  
+    var geofenceRegions: [CLCircularRegion] = []  
+      
+    func setupGPSTracking() {  
+        locationManager.delegate = self  
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest  
+        locationManager.requestAlwaysAuthorization()  
+        locationManager.allowsBackgroundLocationUpdates = true  
+        locationManager.startUpdatingLocation()  
+    }  
+      
+    func createGeofence(center: CLLocationCoordinate2D, radius: Double) {  
+        let region = CLCircularRegion(  
+            center: center,  
+            radius: radius,  
+            identifier: "SafeZone_\(UUID())"  
+        )  
+        region.notifyOnEntry = false  
+        region.notifyOnExit = true  
+          
+        locationManager.startMonitoring(for: region)  
+        geofenceRegions.append(region)  
+    }  
+      
+    func locationManager(_ manager: CLLocationManager,   
+                         didExitRegion region: CLRegion) {  
+        // Send theft alert  
+        sendSecurityAlert(message: "Jewelry moved outside safe zone!")  
+          
+        // Enable aggressive tracking  
+        locationManager.desiredAccuracy = kCLLocationAccuracyBestForNavigation  
+        locationManager.distanceFilter = 10 // Update every 10 meters  
+    }  
+      
+    func readNFCTag() {  
+        let session = NFCNDEFReaderSession(  
+            delegate: self,  
+            queue: nil,  
+            invalidateAfterFirstRead: false  
+        )  
+        session.alertMessage = "Hold near jewelry NFC tag"  
+        session.begin()  
+    }  
+}  
+  
+// Blockchain verification  
+class BlockchainVerifier {  
+    func verifyCertificate(serialNumber: String) async -> Bool {  
+        let web3 = Web3(rpcURL: "https://mainnet.infura.io")  
+        let contract = web3.eth.Contract(  
+            abi: nurtenABI,  
+            address: "0x..."  
+        )  
+          
+        let certificate = try await contract.methods.getCertificate(  
+            serialNumber  
+        ).call()  
+          
+        return certificate.isValid && !certificate.isCounterfeit  
+    }  
+}
+
+---  
+  
+## 🎨 **7. GÖRSEL İŞLEME & RENDER**  
+  
+### Advanced Rendering Pipeline Prompt:
+
+Create professional rendering pipeline:
+
+RENDERING TECHNIQUES:
+
+1. PBR (Physically Based Rendering):
+
+Metallic-roughness workflow
+
+Albedo/base color maps
+
+Normal/bump mapping
+
+Ambient occlusion
+
+Height displacement
+
+
+
+2. HDR Environment:
+
+32-bit floating point
+
+Spherical harmonics lighting
+
+IBL (Image-Based Lighting)
+
+HDRI skybox integration
+
+Exposure tone mapping
+
+
+
+3. Post-Processing:
+
+Bloom effect (threshold: 0.8)
+
+Screen-space reflections (SSR)
+
+Chromatic aberration
+
+Vignette effect
+
+Color grading LUT
+
+
+
+4. 8K/16K Rendering:
+
+Resolution: 7680×4320 (8K) / 15360×8640 (16K)
+
+Bit depth: 10-bit color
+
+Color space: Adobe RGB / DCI-P3
+
+Export formats: EXR, TIFF, PNG
+
+Tile-based rendering for memory
+
+
+
+
+THREE.JS IMPLEMENTATION:
+
+import * as THREE from 'three';  
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';  
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer';  
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass';  
+  
+class JewelryRenderer {  
+  constructor() {  
+    this.scene = new THREE.Scene();  
+    this.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);  
+    this.renderer = new THREE.WebGLRenderer({  
+      antialias: true,  
+      alpha: true,  
+      powerPreference: 'high-performance'  
+    });  
+      
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;  
+    this.renderer.toneMappingExposure = 1.5;  
+    this.renderer.outputEncoding = THREE.sRGBEncoding;  
+    this.renderer.physicallyCorrectLights = true;  
+      
+    this.setupHDR();  
+    this.setupPostProcessing();  
+  }  
+    
+  setupHDR() {  
+    new RGBELoader().load('studio_small_04_1k.hdr', (texture) => {  
+      texture.mapping = THREE.EquirectangularReflectionMapping;  
+      this.scene.environment = texture;  
+      this.scene.background = texture;  
+    });  
+  }  
+    
+  setupPostProcessing() {  
+    this.composer = new EffectComposer(this.renderer);  
+      
+    // Bloom pass  
+    const bloomPass = new UnrealBloomPass(  
+      new THREE.Vector2(window.innerWidth, window.innerHeight),  
+      1.5,  // strength  
+      0.4,  // radius  
+      0.85  // threshold  
+    );  
+    this.composer.addPass(bloomPass);  
+  }  
+    
+  createJewelryMaterial(type) {  
+    const material = new THREE.MeshPhysicalMaterial({  
+      metalness: type === 'metal' ? 1.0 : 0.0,  
+      roughness: type === 'metal' ? 0.1 : 0.0,  
+      transmission: type === 'diamond' ? 0.9 : 0,  
+      ior: type === 'diamond' ? 2.417 : 1.5,  
+      thickness: 1.0,  
+      envMapIntensity: 2.0,  
+      clearcoat: type === 'metal' ? 1.0 : 0,  
+      clearcoatRoughness: 0.1,  
+      reflectivity: 1.0  
+    });  
+      
+    return material;  
+  }  
+    
+  renderAt8K() {  
+    const width = 7680;  
+    const height = 4320;  
+      
+    this.renderer.setSize(width, height);  
+    this.renderer.render(this.scene, this.camera);  
+      
+    // Export as image  
+    const dataURL = this.renderer.domElement.toDataURL('image/png');  
+    this.downloadImage(dataURL, 'jewelry_8k.png');  
+  }  
+}
+
+---  
+  
+## 🛍️ **8. E-TİCARET & ÖDEME**  
+  
+### Smart Commerce Platform Prompt:
+
+Build comprehensive e-commerce system:
+
+FEATURES:
+
+1. Dynamic Pricing:
+
+Real-time gold/silver pricing API
+
+Currency conversion (150+ currencies)
+
+Tax calculation by region
+
+Volume discounts
+
+Seasonal promotions
+
+
+
+2. Payment Processing:
+
+Credit/Debit cards (Stripe, Square)
+
+PayPal, Apple Pay, Google Pay
+
+Cryptocurrency (Bitcoin, Ethereum, USDT)
+
+Bank transfer
+
+Installment plans (Klarna, Afterpay)
+
+
+
+3. Inventory Management:
+
+Real-time stock tracking
+
+Multi-warehouse support
+
+Auto-reorder triggers
+
+Serial number tracking
+
+Reserved stock for carts
+
+
+
+4. Delivery System:
+
+Integration with DHL, FedEx, UPS
+
+Real-time tracking
+
+Insurance calculation
+
+Signature confirmation
+
+White-glove delivery option
+
+
+
+
+BACKEND CODE:
+
+// Node.js + Express + Stripe  
+const express = require('express');  
+const stripe = require('stripe')(process.env.STRIPE_SECRET);  
+const Web3 = require('web3');  
+  
+class CommerceSystem {  
+  async createOrder(cartItems, customer) {  
+    // Calculate total with gold price  
+    const goldPrice = await this.getGoldPrice();  
+    const total = cartItems.reduce((sum, item) => {  
+      const metalCost = item.weight * goldPrice;  
+      const stoneCost = item.stones.reduce((s, stone) =>   
+        s + stone.carat * stone.pricePerCarat, 0  
+      );  
+      return sum + metalCost + stoneCost + item.craftingFee;  
+    }, 0);  
+      
+    // Create order  
+    const order = await db.orders.create({  
+      customerId: customer.id,  
+      items: cartItems,  
+      subtotal: total,  
+      tax: total * customer.taxRate,  
+      shipping: this.calculateShipping(customer.address),  
+      total: total * (1 + customer.taxRate) + this.calculateShipping()  
+    });  
+      
+    return order;  
+  }  
+    
+  async processPayment(order, paymentMethod) {  
+    if (paymentMethod.type === 'card') {  
+      const intent = await stripe.paymentIntents.create({  
+        amount: Math.round(order.total * 100),  
+        currency: order.currency,  
+        customer: order.customerId,  
+        payment_method: paymentMethod.id,  
+        confirm: true,  
+        metadata: {  
+          orderId: order.id,  
+          serialNumber: order.items[0].serialNumber  
+        }  
+      });  
+        
+      return intent;  
+        
+    } else if (paymentMethod.type === 'crypto') {  
+      const web3 = new Web3(process.env.ETH_NODE);  
+      const contract = new web3.eth.Contract(ABI, CONTRACT_ADDRESS);  
+        
+      const tx = await contract.methods.purchaseJewelry(  
+        order.id,  
+        web3.utils.toWei(order.total.toString(), 'ether')  
+      ).send({  
+        from: paymentMethod.walletAddress,  
+        gas: 200000  
+      });  
+        
+      return tx;  
+    }  
+  }  
+    
+  async trackShipment(orderId) {  
+    const order = await db.orders.findById(orderId);  
+    const courier = order.courier; // 'DHL', 'FedEx', etc.  
+      
+    const trackingAPI = {  
+      'DHL': `https://api-eu.dhl.com/track/shipments?trackingNumber=${order.trackingNumber}`,  
+      'FedEx': `https://apis.fedex.com/track/v1/trackingnumbers`,  
+      'UPS': `https://onlinetools.ups.com/track/v1/details/${order.trackingNumber}`  
+    };  
+      
+    const response = await fetch(trackingAPI[courier], {  
+      headers: { 'Authorization': `Bearer ${process.env[courier + '_API_KEY']}` }  
+    });  
+      
+    return response.json();  
+  }  
+}
+
+---  
+  
+## 📱 **9. CROSS-PLATFORM GELİŞTİRME**  
+  
+### Multi-Platform Architecture Prompt:
+
+Build unified cross-platform application:
+
+TECHNOLOGY STACK:
+
+1. React Native (Mobile):
+
+iOS (Swift interop)
+
+Android (Kotlin interop)
+
+Shared JavaScript codebase
+
+Native modules for AR/Camera
+
+
+
+2. React (Web):
+
+Progressive Web App (PWA)
+
+Service Workers for offline
+
+IndexedDB for local storage
+
+WebGL for 3D rendering
+
+
+
+3. Electron (Desktop):
+
+Windows/Mac/Linux support
+
+Native file system access
+
+Hardware acceleration
+
+Auto-updater integration
+
+
+
+4. React Native for Web (Unified):
+
+Single codebase strategy
+
+Platform-specific components
+
+Responsive breakpoints
+
+Code splitting optimization
+
+
+
+
+PROJECT STRUCTURE:
+
+/nurten-digital-catalog  
+├── /packages  
+│   ├── /mobile        # React Native  
+│   ├── /web           # React PWA  
+│   ├── /desktop       # Electron  
+│   └── /shared        # Shared logic  
+│       ├── /components  
+│       ├── /hooks  
+│       ├── /utils  
+│       └── /api  
+├── /assets  
+│   ├── /models3d      # GLB/GLTF files  
+│   ├── /hdri          # HDR environments  
+│   └── /textures      # PBR maps  
+└── /services  
+    ├── /api           # Backend REST API  
+    ├── /blockchain    # Smart contracts  
+    └── /ml            # ML models
+
+SHARED CODE EXAMPLE:
+
+// shared/hooks/useJewelryViewer.ts  
+import { useState, useEffect } from 'react';  
+import * as THREE from 'three';  
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';  
+  
+export const useJewelryViewer = (jewelryId: string) => {  
+  const [model, setModel] = useState<THREE.Group | null>(null);  
+  const [loading, setLoading] = useState(true);  
+  const [error, setError] = useState<Error | null>(null);  
+    
+  useEffect(() => {  
+    const loader = new GLTFLoader();  
+      
+    loader.load(  
+      `/models/${jewelryId}.glb`,  
+      (gltf) => {  
+        setModel(gltf.scene);  
+        setLoading(false);  
+      },  
+      undefined,  
+      (err) => {  
+        setError(err as Error);  
+        setLoading(false);  
+      }  
+    );  
+  }, [jewelryId]);  
+    
+  return { model, loading, error };  
+};  
+  
+// Platform-specific rendering  
+// mobile/JewelryViewer.tsx  
+import { Canvas } from '@react-three/fiber/native';  
+  
+// web/JewelryViewer.tsx  
+import { Canvas } from '@react-three/fiber';
+
+---  
+  
+Bu prompt dökümanı ile dünya standartlarında, teknolojik açıdan en gelişmiş dijital katalog uygulaması geliştirebilirsiniz. Her bölüm detaylı teknik spesifikasyonlar, kod örnekleri ve implementasyon rehberi içermektedir.Dijital Katalog Uygulaması - Detaylı Teknik Prompt DökümanıDijital Katalog Uygulaması - Detaylı Teknik Prompt Dökümanı ektedir. Ekteki özellıklerı uygulamaya ekleyerek uyhulamayı geliştirUser Opens App  
+↓  
+Diamond Christmas Intro (30s animation)  
+↓  
+Rose Gold Portal (SET selection)  
+↓  
+Holographic Quote Wall (3s)  
+↓  
+Glass UI Table of Contents (swipe)  
+↓  
+SET 1-8 (Model Page → Product Page each)  
+↓  
+XR Jewel Lab (interactive analysis)  
+↓  
+Customization Studio (live preview)  
+↓  
+Smart Order System (payment)  
+↓  
+Digital Signature (VR/Restart)  
+↓  
+Blockchain Certificate Minted  
+// Glass Panel Physics  
+const glassPanel = new Matter.Body({  
+  friction: 0.2,  
+  restitution: 0.8,  
+  inertia: Infinity  
+});  
+  
+glassPanel.addEventListener('swipe', (e) => {  
+  const velocity = e.velocity;  
+  const targetSet = Math.round(velocity.x / 100);  
+  navigateToSet(targetSet);  
+});  
+Hareket	Efekt	Veri Yükü	  
+Hover	Icon lift + neon outline (2px glow)	50kb 3D preview	  
+Tap	3D model rotates (30s loop)	500kb GLTF file	  
+Swipe	Card glides with inertia (0.8 friction)	Lazy load	  
+Pinch Zoom	Camera zoom (15-50mm focal)	Stream 4K texture	  
+// Hover Effect Code  
+const diamondParticles = new THREE.Points(geometry, material);  
+diamondParticles.userData.hoverable = true;  
+diamondParticles.userData.onHover = () => {  
+  gsap.to(diamondParticles.material, {  
+    opacity: 1.0,  
+    size: 2.5,  
+    duration: 0.3,  
+    ease: "power2.out"  
+  });  
+};  
+KATALOG SİSTEMİ (Top-Down Integration)  
+├── Katman 1: AI Visual Engine (Görsel Üretim Motoru)  
+├── Katman 2: Holographic UI Panel (Arayüz)  
+├── Katman 3: Real-Time 3D Jewelry Engine (Ray Tracing)  
+├── Katman 4: XR / AR Wear-Try System (Takı Deneme)  
+├── Katman 5: Gem Physics Simulation (Taş Fiziği)  
+└── Katman 6: Smart Commerce Integration (Ticaret)  
+👗 5. SET PAGES (Her biri için 2 sayfa)  
+A) MODEL PAGE - AI Motion Portrait  
+Teknik Detaylar:  
+   
+Cinemagraph: 5-10 saniyelik loop, 60fps, 4K resolution  
+   
+Model: AI-generated digital human (DID veya Synthesia integration)  
+   
+Hareketler:  
+   
+Saç: Wind simulation (Maya XGen)  
+   
+Işık: Dynamic exposure (f/1.4 to f/2.8)  
+   
+Atmosfer: Volumetric fog + dust particles  
+UI Bileşenleri:  
+   
+Sol Panel: Story text, 300-500 karakter, gradient typography  
+   
+Sağ Panel: Interactive details (metal, stone, weight)  
+   
+Bottom Bar: Timeline scrubber (0-10s)  
+   
+Sound: Ambient soundscape (forest, fire, water vb.)Daylight: 5500K, shadow intensity 0.5  
+   
+Sunset: 3200K, shadow intensity 0.8  
+   
+Candle: 1800K, volumetric light + flicker  
+   
+Boutique: 4000K, multiple spotlights  
+   
+Diamond Light: 6000K, caustics enabled  
+AR Try-On:  
+   
+ARKit (iOS) ve ARCore (Android)  
+   
+Face Tracking: TrueDepth camera (iPhone Pro) veya selfie cam  
+   
+Hand Tracking: MediaPipe Hands model  
+   
+Placement: Physics-based (gravity, collision)  
+   
+Recording: 30s video + screenshot  
+Fiyat Paneli:  
+html🎨 7. CUSTOMIZATION SYSTEM - "Design Your Story"  
+Grid Arayüzü:  
+   
+Turmalin Renkleri: 24 adet, picker grid (6x4), hex codes:  
+   
+Red: #FF0000 (Rubellite)  
+   
+Pink: #FF69B4 (Pink Tourmaline)  
+   
+Green: #00FF00 (Verdelite)  
+   
+Blue: #0000FF (Indicolite)  
+   
+Yellow: #FFFF00 (Canary)  
+   
+Purple: #9400D3 (Purple Tourmaline)  
+   
+Altın Türleri: 4 adet, radio button + 3D preview  
+   
+Zincir Uzunlukları: Slider (40cm to 80cm), 5cm increments  
+   
+Gravür Input: Text field, max 20 char, font preview (Cormorant Garamond)  
+Canlı Önizleme:  
+   
+Real-time Update: 60fps, PBR material switching  
+   
+Engraving: Hologram effect, depth 0.5mm, cursive font  
+   
+Price: Dynamic calculation, updates every 100ms  
+Butonlar:  
+css🛒 8. SMART ORDER SYSTEM  
+Paneller:  
+   
+Order Summary: Item, quantity, customization, price  
+   
+Metal Weight: Gram breakdown (18K = 75% gold)  
+   
+Stone Carat: Total carat, individual stone weights  
+   
+Manufacture Timeline: Gantt chart, 3-6 weeks estimate  
+   
+Certificate QR: GIA, IGI, onDiamond authenticity  
+Ödeme Akışı:  
+1.   
+Address: Google Maps API integration, auto-fill  
+2.   
+Payment: Stripe (crypto, card, bank transfer)  
+3.   
+Confirmation: NFT certificate minted on Polygon blockchain  
+Kod Örneği:  
+javascript✨ 9. DIGITAL SIGNATURE - Back Cover  
+Animasyon Detayları:  
+   
+Sıvı Altın: 30fps loop, metaballs simulation  
+   
+Hologram Logo: Volumetric light, 3D extrusion  
+   
+Yazı:  "NURTEN Made in Istanbul — Worn Worldwide 2026 Digital Collection"   
+Butonlar:  
+   
+Restart: Full reload, cache temizleme  
+   
+Enter VR Showroom: WebXR, Oculus/Meta Quest support  
+   
+Full Collection PDF: 300 DPI, 27 pages, 1.2GB  
+🌐 10. GLOBAL INTEGRATION & API'LER  
+Bağlantılar:  
+   
+Monaco HQ API: Real-time inventory, concierge chat  
+   
+GIA API: Certificate verification, 4C data  
+   
+Blockchain: Provenance tracking (Ethereum/Polygon)  
+   
+Shipping: DHL/FedEx API, real-time tracking  
+   
+Insurance: Lloyd's of London, dynamic premium calculation  
+Güvenlik:  
+   
+2FA: SMS + email + biometric  
+   
+Encryption: AES-256, TLS 1.3  
+   
+Gizlilik: GDPR, CCPA compliant, zero-knowledge proof  
+📊 PERFORMANS METRİKLERİ  
+Form📊 PERFORMANS METRİKLERİ  
+Form  
+Metrik  
+Hedef  
+Teknoloji  
+Load Time  
+< 2s  
+WebP, lazy loading, CDN  
+3D Render  
+60fps  
+WebGL 2.0, GPU acceleration  
+AR Accuracy  
+±2mm  
+ARCore/ARKit, LiDAR  
+AI Response  
+< 500ms  
+TensorFlow.js, WebGPU  
+Video Streaming  
+4K/60fps  
+H.265, adaptive bitrate  
+🎯 ÖZET: TAM AKIŞ ŞEMASITüm bu özellikler Figma/Adobe XD'e aktarılmaya hazır, frontend kodları ile birlikte, Cartier ve Tiffany'nin 2030 vizyonunu bugünden sunan, dünyanın ilk Holistic Luxury Digital Catalogu istemleridir# Dijital Katalog Uygulaması - Detaylı Teknik Prompt Dökümanı  
+  
+## 🎯 **1. XR/AR/VR SİSTEMİ**  
+  
+### AR Try-On Engine Prompt:
+
+Create advanced AR jewelry try-on system with following specifications:
+
+TECHNICAL STACK:
+
+WebXR API + AR.js framework
+
+Three.js for 3D rendering
+
+MediaPipe for hand/face tracking
+
+TensorFlow.js for ML processing
+
+
+FEATURES:
+
+1. Face Detection & Tracking:
+
+468-point facial landmark detection
+
+Real-time head pose estimation
+
+Automatic jewelry scaling based on face dimensions
+
+Occlusion handling for realistic placement
+
+
+
+2. Hand Tracking:
+
+21-point hand landmark detection
+
+Ring size estimation from finger width
+
+Bracelet wrapping simulation
+
+Natural hand movement following
+
+
+
+3. Jewelry Rendering:
+
+PBR (Physically Based Rendering) materials
+
+Environment mapping for reflections
+
+Subsurface scattering for gemstones
+
+Shadow casting on skin surface
+
+
+
+4. Lighting System:
+
+Auto-detect ambient lighting from camera
+
+Dynamic IBL (Image-Based Lighting)
+
+Specular highlights on metal surfaces
+
+Gem fire simulation based on light direction
+
+
+
+5. Performance:
+
+60 FPS minimum on mobile devices
+
+< 200ms latency for tracking
+
+Progressive loading for 3D assets
+
+Optimized mesh topology (< 50k polygons)
+
+
+
+
+IMPLEMENTATION CODE:
+
+Initialize ARCore/ARKit for native apps
+
+Use WebGL 2.0 for web implementation
+
+Implement frustum culling for optimization
+
+Add gesture controls: pinch-to-zoom, rotate, reposition
+
+
+---  
+  
+## 🔮 **2. HOLOGRAM & 3D VİZYON**  
+  
+### Holographic Display System Prompt:
+
+Design holographic UI system with volumetric rendering:
+
+VISUAL EFFECTS:
+
+1. Hologram Shader:
+
+Scan line animation (vertical sweep)
+
+RGB chromatic aberration
+
+Fresnel edge glow effect
+
+Flickering/glitch simulation
+
+Transparency gradient (0.7-0.9 alpha)
+
+
+
+2. Particle System:
+
+10,000+ diamond particles
+
+Perlin noise movement pattern
+
+Attraction/repulsion physics
+
+Bloom post-processing effect
+
+Trail rendering for motion
+
+
+
+3. Ray Tracing Implementation:
+
+Path tracing for global illumination
+
+Caustics simulation for refraction
+
+Dispersion effect for rainbow colors
+
+Depth of field for focus
+
+Motion blur for realism
+
+
+
+4. 360° Product Viewer:
+
+Spherical coordinate system
+
+Inertial rotation (momentum-based)
+
+Multi-touch gesture support
+
+Automatic rotation animation (30 RPM)
+
+Snap-to-angle positioning (45° increments)
+
+
+
+
+CSS/SHADER CODE:
+
+// Hologram Vertex Shader  
+varying vec2 vUv;  
+uniform float time;  
+void main() {  
+  vUv = uv;  
+  vec3 pos = position;  
+  pos.y += sin(pos.x * 10.0 + time) * 0.1;  
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);  
+}  
+  
+// Hologram Fragment Shader  
+uniform float time;  
+uniform vec3 color;  
+varying vec2 vUv;  
+void main() {  
+  float scanline = sin(vUv.y * 100.0 + time * 5.0) * 0.5 + 0.5;  
+  float edge = pow(1.0 - abs(vUv.x - 0.5) * 2.0, 3.0);  
+  vec3 hologram = color * scanline * edge;  
+  gl_FragColor = vec4(hologram, 0.8);  
+}
+
+---  
+  
+## 🤖 **3. YAPAY ZEKA SİSTEMİ**  
+  
+### AI Recommendation Engine Prompt:
+
+Build AI-powered recommendation system:
+
+MACHINE LEARNING MODELS:
+
+1. Computer Vision Model:
+
+Facial feature analysis (face shape, skin tone, eye color)
+
+Style classification from uploaded photos
+
+Color palette extraction
+
+Occasion detection (formal/casual/wedding)
+
+
+
+2. Collaborative Filtering:
+
+User-based similarity matrix
+
+Item-based similarity calculation
+
+Matrix factorization (SVD)
+
+Deep learning embeddings
+
+
+
+3. Natural Language Processing:
+
+Sentiment analysis on reviews
+
+Chatbot with GPT-4 integration
+
+Voice command recognition
+
+Multi-language support (10+ languages)
+
+
+
+
+IMPLEMENTATION:
+
+import tensorflow as tf  
+from transformers import pipeline  
+  
+class JewelryRecommender:  
+    def __init__(self):  
+        self.vision_model = tf.keras.models.load_model('jewelry_classifier.h5')  
+        self.nlp_pipeline = pipeline('text-generation', model='gpt-4')  
+          
+    def analyze_face(self, image):  
+        # Face shape detection  
+        features = self.vision_model.predict(image)  
+        face_shape = self.classify_shape(features)  
+        skin_tone = self.detect_skin_tone(image)  
+          
+        # Recommendation logic  
+        if face_shape == 'oval':  
+            return self.get_universal_styles()  
+        elif face_shape == 'round':  
+            return self.get_elongating_styles()  
+              
+    def chatbot_response(self, query):  
+        context = f"Luxury jewelry assistant: {query}"  
+        response = self.nlp_pipeline(context, max_length=200)  
+        return response[0]['generated_text']
+
+---  
+  
+## 💎 **4. FİZİK SİMÜLASYONU**  
+  
+### Gemstone Physics Engine Prompt:
+
+Create realistic gemstone physics simulation:
+
+OPTICAL PHYSICS:
+
+1. Refraction Index:
+
+Diamond: 2.417
+
+Ruby: 1.762-1.770
+
+Emerald: 1.576-1.582
+
+Implement Snell's Law calculation
+
+
+
+2. Dispersion Effect:
+
+Wavelength-dependent refraction
+
+RGB color separation (fire effect)
+
+Abbe number consideration
+
+Spectral rendering
+
+
+
+3. Light Path Tracing:
+
+Entry point detection
+
+Internal reflection calculation
+
+Exit point determination
+
+Intensity attenuation
+
+
+
+4. Brilliance Simulation:
+
+Cut quality impact
+
+Facet angle optimization
+
+Crown/pavilion interaction
+
+Scintillation pattern
+
+
+
+
+SHADER IMPLEMENTATION:
+
+// Diamond Refraction Shader  
+uniform vec3 lightPosition;  
+uniform float refractionIndex;  
+varying vec3 vNormal;  
+varying vec3 vViewPosition;  
+  
+vec3 calculateRefraction(vec3 incident, vec3 normal, float eta) {  
+  float cosI = -dot(normal, incident);  
+  float sinT2 = eta * eta * (1.0 - cosI * cosI);  
+    
+  if (sinT2 > 1.0) return reflect(incident, normal);  
+    
+  float cosT = sqrt(1.0 - sinT2);  
+  return eta * incident + (eta * cosI - cosT) * normal;  
+}  
+  
+void main() {  
+  vec3 incident = normalize(vViewPosition);  
+  vec3 normal = normalize(vNormal);  
+    
+  // RGB dispersion  
+  vec3 refrR = calculateRefraction(incident, normal, 2.410);  
+  vec3 refrG = calculateRefraction(incident, normal, 2.417);  
+  vec3 refrB = calculateRefraction(incident, normal, 2.424);  
+    
+  vec3 color = vec3(  
+    texture2D(envMap, refrR).r,  
+    texture2D(envMap, refrG).g,  
+    texture2D(envMap, refrB).b  
+  );  
+    
+  gl_FragColor = vec4(color, 1.0);  
+}
+
+---  
+  
+## 🔐 **5. BİYOMETRİK GÜVENLİK**  
+  
+### Biometric Authentication System Prompt:
+
+Implement multi-factor biometric security:
+
+AUTHENTICATION LAYERS:
+
+1. Fingerprint Recognition:
+
+Capacitive touch sensor integration
+
+Ridge pattern analysis (minutiae extraction)
+
+99.99% accuracy threshold
+
+Anti-spoofing (liveness detection)
+
+Encrypted template storage
+
+
+
+2. Face ID System:
+
+3D depth mapping (30,000+ points)
+
+Infrared illumination
+
+Attention detection
+
+Anti-spoofing (video replay prevention)
+
+Works in darkness
+
+
+
+3. Voice Biometrics:
+
+Voiceprint analysis
+
+Mel-frequency cepstral coefficients
+
+Speaker verification
+
+Noise cancellation
+
+Multi-phrase authentication
+
+
+
+
+SECURITY PROTOCOL:
+
+class BiometricAuth {  
+  async authenticateUser() {  
+    try {  
+      // WebAuthn API for fingerprint  
+      const credential = await navigator.credentials.get({  
+        publicKey: {  
+          challenge: this.generateChallenge(),  
+          rpId: 'nurtenjeweldiamond.store',  
+          userVerification: 'required',  
+          timeout: 60000  
+        }  
+      });  
+        
+      // Verify on server  
+      const verified = await this.verifyCredential(credential);  
+        
+      if (verified) {  
+        // Grant access to digital vault  
+        this.unlockSmartLock();  
+        this.enableGPSTracking();  
+      }  
+        
+      return verified;  
+    } catch (error) {  
+      console.error('Biometric auth failed:', error);  
+      return false;  
+    }  
+  }  
+    
+  async enrollFingerprint() {  
+    const credential = await navigator.credentials.create({  
+      publicKey: {  
+        rp: { name: 'NURTEN Diamond Catalog' },  
+        user: {  
+          id: this.getUserId(),  
+          name: this.getUserEmail(),  
+          displayName: this.getUserName()  
+        },  
+        challenge: this.generateChallenge(),  
+        pubKeyCredParams: [  
+          { type: 'public-key', alg: -7 },  // ES256  
+          { type: 'public-key', alg: -257 } // RS256  
+        ],  
+        authenticatorSelection: {  
+          authenticatorAttachment: 'platform',  
+          userVerification: 'required'  
+        }  
+      }  
+    });  
+      
+    await this.storeCredential(credential);  
+  }  
+}
+
+---  
+  
+## 📡 **6. IoT & AKILLI TAKİP**  
+  
+### GPS Tracking & Smart Lock Prompt:
+
+Build IoT ecosystem for jewelry tracking:
+
+HARDWARE INTEGRATION:
+
+1. GPS Module:
+
+Multi-GNSS (GPS, GLONASS, Galileo, BeiDou)
+
+Accuracy: ±2.5 meters
+
+Update frequency: 1 Hz
+
+Low-power mode (30-day battery)
+
+Geofencing alerts
+
+
+
+2. NFC/RFID:
+
+Frequency: 13.56 MHz (NFC Type A)
+
+Read range: 0-10 cm
+
+Encrypted data transmission
+
+Unique identifier (UID)
+
+ISO 14443 compliant
+
+
+
+3. Smart Lock:
+
+Motorized deadbolt (servo motor)
+
+Bluetooth 5.0 LE connection
+
+USB-C rechargeable (2000mAh)
+
+OLED display (128×64px)
+
+Tamper detection accelerometer
+
+
+
+4. Blockchain Integration:
+
+Ethereum smart contracts
+
+NFT certificate minting
+
+Immutable ownership records
+
+Transfer history tracking
+
+Provenance verification
+
+
+
+
+MOBILE APP CODE:
+
+import CoreLocation  
+import CoreNFC  
+  
+class JewelryTracker: NSObject, CLLocationManagerDelegate {  
+    let locationManager = CLLocationManager()  
+    var geofenceRegions: [CLCircularRegion] = []  
+      
+    func setupGPSTracking() {  
+        locationManager.delegate = self  
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest  
+        locationManager.requestAlwaysAuthorization()  
+        locationManager.allowsBackgroundLocationUpdates = true  
+        locationManager.startUpdatingLocation()  
+    }  
+      
+    func createGeofence(center: CLLocationCoordinate2D, radius: Double) {  
+        let region = CLCircularRegion(  
+            center: center,  
+            radius: radius,  
+            identifier: "SafeZone_\(UUID())"  
+        )  
+        region.notifyOnEntry = false  
+        region.notifyOnExit = true  
+          
+        locationManager.startMonitoring(for: region)  
+        geofenceRegions.append(region)  
+    }  
+      
+    func locationManager(_ manager: CLLocationManager,   
+                         didExitRegion region: CLRegion) {  
+        // Send theft alert  
+        sendSecurityAlert(message: "Jewelry moved outside safe zone!")  
+          
+        // Enable aggressive tracking  
+        locationManager.desiredAccuracy = kCLLocationAccuracyBestForNavigation  
+        locationManager.distanceFilter = 10 // Update every 10 meters  
+    }  
+      
+    func readNFCTag() {  
+        let session = NFCNDEFReaderSession(  
+            delegate: self,  
+            queue: nil,  
+            invalidateAfterFirstRead: false  
+        )  
+        session.alertMessage = "Hold near jewelry NFC tag"  
+        session.begin()  
+    }  
+}  
+  
+// Blockchain verification  
+class BlockchainVerifier {  
+    func verifyCertificate(serialNumber: String) async -> Bool {  
+        let web3 = Web3(rpcURL: "https://mainnet.infura.io")  
+        let contract = web3.eth.Contract(  
+            abi: nurtenABI,  
+            address: "0x..."  
+        )  
+          
+        let certificate = try await contract.methods.getCertificate(  
+            serialNumber  
+        ).call()  
+          
+        return certificate.isValid && !certificate.isCounterfeit  
+    }  
+}
+
+---  
+  
+## 🎨 **7. GÖRSEL İŞLEME & RENDER**  
+  
+### Advanced Rendering Pipeline Prompt:
+
+Create professional rendering pipeline:
+
+RENDERING TECHNIQUES:
+
+1. PBR (Physically Based Rendering):
+
+Metallic-roughness workflow
+
+Albedo/base color maps
+
+Normal/bump mapping
+
+Ambient occlusion
+
+Height displacement
+
+
+
+2. HDR Environment:
+
+32-bit floating point
+
+Spherical harmonics lighting
+
+IBL (Image-Based Lighting)
+
+HDRI skybox integration
+
+Exposure tone mapping
+
+
+
+3. Post-Processing:
+
+Bloom effect (threshold: 0.8)
+
+Screen-space reflections (SSR)
+
+Chromatic aberration
+
+Vignette effect
+
+Color grading LUT
+
+
+
+4. 8K/16K Rendering:
+
+Resolution: 7680×4320 (8K) / 15360×8640 (16K)
+
+Bit depth: 10-bit color
+
+Color space: Adobe RGB / DCI-P3
+
+Export formats: EXR, TIFF, PNG
+
+Tile-based rendering for memory
+
+
+
+
+THREE.JS IMPLEMENTATION:
+
+import * as THREE from 'three';  
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader';  
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer';  
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass';  
+  
+class JewelryRenderer {  
+  constructor() {  
+    this.scene = new THREE.Scene();  
+    this.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);  
+    this.renderer = new THREE.WebGLRenderer({  
+      antialias: true,  
+      alpha: true,  
+      powerPreference: 'high-performance'  
+    });  
+      
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;  
+    this.renderer.toneMappingExposure = 1.5;  
+    this.renderer.outputEncoding = THREE.sRGBEncoding;  
+    this.renderer.physicallyCorrectLights = true;  
+      
+    this.setupHDR();  
+    this.setupPostProcessing();  
+  }  
+    
+  setupHDR() {  
+    new RGBELoader().load('studio_small_04_1k.hdr', (texture) => {  
+      texture.mapping = THREE.EquirectangularReflectionMapping;  
+      this.scene.environment = texture;  
+      this.scene.background = texture;  
+    });  
+  }  
+    
+  setupPostProcessing() {  
+    this.composer = new EffectComposer(this.renderer);  
+      
+    // Bloom pass  
+    const bloomPass = new UnrealBloomPass(  
+      new THREE.Vector2(window.innerWidth, window.innerHeight),  
+      1.5,  // strength  
+      0.4,  // radius  
+      0.85  // threshold  
+    );  
+    this.composer.addPass(bloomPass);  
+  }  
+    
+  createJewelryMaterial(type) {  
+    const material = new THREE.MeshPhysicalMaterial({  
+      metalness: type === 'metal' ? 1.0 : 0.0,  
+      roughness: type === 'metal' ? 0.1 : 0.0,  
+      transmission: type === 'diamond' ? 0.9 : 0,  
+      ior: type === 'diamond' ? 2.417 : 1.5,  
+      thickness: 1.0,  
+      envMapIntensity: 2.0,  
+      clearcoat: type === 'metal' ? 1.0 : 0,  
+      clearcoatRoughness: 0.1,  
+      reflectivity: 1.0  
+    });  
+      
+    return material;  
+  }  
+    
+  renderAt8K() {  
+    const width = 7680;  
+    const height = 4320;  
+      
+    this.renderer.setSize(width, height);  
+    this.renderer.render(this.scene, this.camera);  
+      
+    // Export as image  
+    const dataURL = this.renderer.domElement.toDataURL('image/png');  
+    this.downloadImage(dataURL, 'jewelry_8k.png');  
+  }  
+}
+
+---  
+  
+## 🛍️ **8. E-TİCARET & ÖDEME**  
+  
+### Smart Commerce Platform Prompt:
+
+Build comprehensive e-commerce system:
+
+FEATURES:
+
+1. Dynamic Pricing:
+
+Real-time gold/silver pricing API
+
+Currency conversion (150+ currencies)
+
+Tax calculation by region
+
+Volume discounts
+
+Seasonal promotions
+
+
+
+2. Payment Processing:
+
+Credit/Debit cards (Stripe, Square)
+
+PayPal, Apple Pay, Google Pay
+
+Cryptocurrency (Bitcoin, Ethereum, USDT)
+
+Bank transfer
+
+Installment plans (Klarna, Afterpay)
+
+
+
+3. Inventory Management:
+
+Real-time stock tracking
+
+Multi-warehouse support
+
+Auto-reorder triggers
+
+Serial number tracking
+
+Reserved stock for carts
+
+
+
+4. Delivery System:
+
+Integration with DHL, FedEx, UPS
+
+Real-time tracking
+
+Insurance calculation
+
+Signature confirmation
+
+White-glove delivery option
+
+
+
+
+BACKEND CODE:
+
+// Node.js + Express + Stripe  
+const express = require('express');  
+const stripe = require('stripe')(process.env.STRIPE_SECRET);  
+const Web3 = require('web3');  
+  
+class CommerceSystem {  
+  async createOrder(cartItems, customer) {  
+    // Calculate total with gold price  
+    const goldPrice = await this.getGoldPrice();  
+    const total = cartItems.reduce((sum, item) => {  
+      const metalCost = item.weight * goldPrice;  
+      const stoneCost = item.stones.reduce((s, stone) =>   
+        s + stone.carat * stone.pricePerCarat, 0  
+      );  
+      return sum + metalCost + stoneCost + item.craftingFee;  
+    }, 0);  
+      
+    // Create order  
+    const order = await db.orders.create({  
+      customerId: customer.id,  
+      items: cartItems,  
+      subtotal: total,  
+      tax: total * customer.taxRate,  
+      shipping: this.calculateShipping(customer.address),  
+      total: total * (1 + customer.taxRate) + this.calculateShipping()  
+    });  
+      
+    return order;  
+  }  
+    
+  async processPayment(order, paymentMethod) {  
+    if (paymentMethod.type === 'card') {  
+      const intent = await stripe.paymentIntents.create({  
+        amount: Math.round(order.total * 100),  
+        currency: order.currency,  
+        customer: order.customerId,  
+        payment_method: paymentMethod.id,  
+        confirm: true,  
+        metadata: {  
+          orderId: order.id,  
+          serialNumber: order.items[0].serialNumber  
+        }  
+      });  
+        
+      return intent;  
+        
+    } else if (paymentMethod.type === 'crypto') {  
+      const web3 = new Web3(process.env.ETH_NODE);  
+      const contract = new web3.eth.Contract(ABI, CONTRACT_ADDRESS);  
+        
+      const tx = await contract.methods.purchaseJewelry(  
+        order.id,  
+        web3.utils.toWei(order.total.toString(), 'ether')  
+      ).send({  
+        from: paymentMethod.walletAddress,  
+        gas: 200000  
+      });  
+        
+      return tx;  
+    }  
+  }  
+    
+  async trackShipment(orderId) {  
+    const order = await db.orders.findById(orderId);  
+    const courier = order.courier; // 'DHL', 'FedEx', etc.  
+      
+    const trackingAPI = {  
+      'DHL': `https://api-eu.dhl.com/track/shipments?trackingNumber=${order.trackingNumber}`,  
+      'FedEx': `https://apis.fedex.com/track/v1/trackingnumbers`,  
+      'UPS': `https://onlinetools.ups.com/track/v1/details/${order.trackingNumber}`  
+    };  
+      
+    const response = await fetch(trackingAPI[courier], {  
+      headers: { 'Authorization': `Bearer ${process.env[courier + '_API_KEY']}` }  
+    });  
+      
+    return response.json();  
+  }  
+}
+
+---  
+  
+## 📱 **9. CROSS-PLATFORM GELİŞTİRME**  
+  
+### Multi-Platform Architecture Prompt:
+
+Build unified cross-platform application:
+
+TECHNOLOGY STACK:
+
+1. React Native (Mobile):
+
+iOS (Swift interop)
+
+Android (Kotlin interop)
+
+Shared JavaScript codebase
+
+Native modules for AR/Camera
+
+
+
+2. React (Web):
+
+Progressive Web App (PWA)
+
+Service Workers for offline
+
+IndexedDB for local storage
+
+WebGL for 3D rendering
+
+
+
+3. Electron (Desktop):
+
+Windows/Mac/Linux support
+
+Native file system access
+
+Hardware acceleration
+
+Auto-updater integration
+
+
+
+4. React Native for Web (Unified):
+
+Single codebase strategy
+
+Platform-specific components
+
+Responsive breakpoints
+
+Code splitting optimization
+
+
+
+
+PROJECT STRUCTURE:
+
+/nurten-digital-catalog  
+├── /packages  
+│   ├── /mobile        # React Native  
+│   ├── /web           # React PWA  
+│   ├── /desktop       # Electron  
+│   └── /shared        # Shared logic  
+│       ├── /components  
+│       ├── /hooks  
+│       ├── /utils  
+│       └── /api  
+├── /assets  
+│   ├── /models3d      # GLB/GLTF files  
+│   ├── /hdri          # HDR environments  
+│   └── /textures      # PBR maps  
+└── /services  
+    ├── /api           # Backend REST API  
+    ├── /blockchain    # Smart contracts  
+    └── /ml            # ML models
+
+SHARED CODE EXAMPLE:
+
+// shared/hooks/useJewelryViewer.ts  
+import { useState, useEffect } from 'react';  
+import * as THREE from 'three';  
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';  
+  
+export const useJewelryViewer = (jewelryId: string) => {  
+  const [model, setModel] = useState<THREE.Group | null>(null);  
+  const [loading, setLoading] = useState(true);  
+  const [error, setError] = useState<Error | null>(null);  
+    
+  useEffect(() => {  
+    const loader = new GLTFLoader();  
+      
+    loader.load(  
+      `/models/${jewelryId}.glb`,  
+      (gltf) => {  
+        setModel(gltf.scene);  
+        setLoading(false);  
+      },  
+      undefined,  
+      (err) => {  
+        setError(err as Error);  
+        setLoading(false);  
+      }  
+    );  
+  }, [jewelryId]);  
+    
+  return { model, loading, error };  
+};  
+  
+// Platform-specific rendering  
+// mobile/JewelryViewer.tsx  
+import { Canvas } from '@react-three/fiber/native';  
+  
+// web/JewelryViewer.tsx  
+import { Canvas } from '@react-three/fiber';
+
+---  
+  
+Bu prompt dökümanı ile dünya standartlarında, teknolojik açıdan en gelişmiş dijital katalog uygulaması geliştirebilirsiniz. Her bölüm detaylı teknik spesifikasyonlar, kod örnekleri ve implementasyon rehberi içermektedir. Ekleeşde incwlwyerek çok çok en ince ayrıntısına kadar buna gore dunayanın en gelişmiş dijital katalogunu olsuturi
+AI Image Generator şöyle dedi:
+🚀 Instantly Turn Your Ideas Into a Website
+Made right inside ChatGPT to make website creation simple and fun:
+
+The easiest way to generate a website with ChatGPT:
+
+Share your business name & description
+
+Get a free site link
+
+Personalize the site in minutes
+
+🔗 Try My GPT for Building Websites (used 4M+ times)
+
+Independent GPT created by the author. Not affiliated with or officially recommended by OpenAI.
+
+Şu anda elinde dünyanın en gelişmiş mücevher dijital kataloğunu yapmak için neredeyse tüm parçalar var:
+
+Teknik altyapı & AR/AI/IoT sistemleri
+
+Tam akış şeması & ekran yapısı (Diamond Christmas intro → XR Lab → ödeme → blockchain)
+
+UI prototip blueprint (Home, Cover, Sets, XR Lab, Customization, Order, Back Cover)
+
+Smart packaging & NFT + GPS + biometrik güvenlik entegrasyonu
+
+Ek akış & açıklamalar PDF’leri
+
+Aşağıya, tüm bu dokümanları tek bir “MASTER PROMPT / TEKNİK DOKÜMAN” içinde birleştirip düzene sokuyorum. Bunu:
+
+Figma / Adobe XD tasarımına
+
+Frontend & backend development’a
+
+Görsel üretim (UI mockup, render, teaser görselleri) için direkt prompt olarak kullanabilirsin.
+
+🧠 NURTEN 2026 – WORLD’S MOST ADVANCED DIGITAL DIAMOND CATALOG
+MASTER TECHNICAL PROMPT & UX FLOW
+0. KONSEPT & HEDEF
+“NURTEN 2026 Digital Diamond Experience”
+Cartier / Tiffany / Bulgari / De Beers 2030 vizyonu seviyesinde, aşağıdaki katmanlardan oluşan holistik lüks dijital katalog sistemi:
+
+AI Visual Engine – Görsel üretim, sinematik model sayfaları, otomatik ışık & renk optimizasyonu.
+
+Holographic UI Panel – Glass UI, hologram duvar, neon etkileşimler.
+
+Real-Time 3D Jewelry Engine (Ray Tracing) – PBR, HDRI, SSR, 8K-16K render pipeline.
+
+XR / AR Wear-Try System – WebXR + ARKit/ARCore ile yüz/elle gerçek zamanlı deneme.
+
+Gem Physics Simulation – Elmas optik fiziği, dispersion, caustics, scintillation.
+
+Smart Commerce Layer – Dinamik altın fiyatı, kripto ödeme, blockchain sertifika & NFT.
+
+Biometric + IoT Layer – WebAuthn, GPS/NFC/RFID, smart lock, anti-theft, vault entegrasyonu.
+
+Cross-Platform Architecture – React Native, React PWA, Electron, shared monorepo.
+
+1. END-TO-END KULLANICI AKIŞI
+Full Flow:
+
+User Opens App
+↓
+Diamond Christmas Intro (30s)
+↓
+Rose Gold Portal (Set Seçimi)
+↓
+Holographic Quote Wall (3s)
+↓
+Glass UI – Table of Contents (Swipe)
+↓
+SET 1–8
+
+Model Page (AI Motion Portrait)
+
+Product Page (3D + AR + Pricing)
+↓
+XR Jewel Lab (Interactive Analysis)
+↓
+Customization Studio (“Design Your Story”)
+↓
+Smart Order System (Checkout + NFT)
+↓
+Digital Signature (Back Cover, VR/Restart)
+↓
+Blockchain Certificate Minted + Smart Packaging / IoT bağlanıyor
+
+Her adım için ayrı prompt bloğu:
+
+2. OPENING – “DIAMOND CHRISTMAS INTRO” (30s)
+Amaç: Kullanıcıyı ultra-lüks, sinematik bir dünyaya sokan ilk sahne.
+
+Prompt (görsel + UI + animasyon mantığı):
+
+Kristal siyah zemin, sonsuz karanlık stüdyo hissi
+
+Mikro elmas partikül yağmuru → “diamond snow” simülasyonu
+
+Ortada hologram başlık:
+
+NURTEN 2026 – Digital Diamond Collection
+
+Golden volumetric glow, hafif parallax
+
+Ambient crystal echo + ince “sparkle” SFX
+
+UI:
+
+Enter Experience (ana CTA)
+
+Try in AR
+
+Virtual Showroom
+
+Hologram butonlar, neon outline, hafif hover lift efekti
+
+Teknik:
+
+WebGL 2.0 + Three.js particle system
+
+60fps, GPU acceleration
+
+Audio: H.265 video + spatial sound
+
+Performans: < 2s load time, CDN + lazy loading.
+
+3. ROSE GOLD PORTAL – DIGITAL COVER
+Sahne:
+
+Liquid rose-gold metal arka plan, sürekli akan motion
+
+Ortada rose-gold portal / sphere
+
+Çevresinde 8 adet SET orbiti (SET 1–8 mücevher setleri), yavaş spin.
+
+Etkileşim:
+
+Hover → ilgili set orbiti büyür, glow artar, set ismi hologram olarak açılır
+
+Tap → o set için Model Page & Product Page akışına tag’lenir (state: selectedSetId)
+
+Buttons:
+
+Explore Collection
+
+View All Sets
+
+Shop Now
+
+4. HOLOGRAPHIC QUOTE WALL (INSIDE COVER)
+İçerik:
+
+Beyaz dijital oda, hafif volumetric fog
+
+Ortada altın hologram yazı:
+
+“Every stone is a feeling, every piece is a love story. — Nurten”
+
+Hover’da kristalize animasyon, diamond fire dispersion efekti.
+
+UI:
+
+“About the Artist” butonu
+
+Minimal navigation dots (left/right, swipe ile)
+
+5. GLASS UI – TABLE OF CONTENTS
+Görsel & Fizik:
+
+Ortada transparan glass panel
+
+Üstte 8 ikon (🍀 ♦️ 🔥 ☀️ 💧 ♾️ 🌈 🪽) – her biri bir SET’i temsil ediyor.
+
+Motion & physics:
+
+Hover → icon lift + 2px neon outline
+
+Tap → 50kb 3D mini preview (WebGL sprite / ultra-light GLB)
+
+Swipe → Card inertial glide (0.8 friction), Matter.js veya benzeri fizik motoru ile:
+
+const glassPanel = new Matter.Body({
+  friction: 0.2,
+  restitution: 0.8,
+  inertia: Infinity
+});
+
+glassPanel.addEventListener('swipe', (e) => {
+  const velocity = e.velocity;
+  const targetSet = Math.round(velocity.x / 100);
+  navigateToSet(targetSet);
+});
+Gesture – Data yükü tablosu:
+
+Hareket	Efekt	Veri yükü
+Hover	Icon lift + neon outline	~50kb 3D preview
+Tap	30s loop 3D rotation	~500kb GLTF
+Swipe	Card inertia + glass motion blur	Lazy load
+Pinch Zoom	Camera zoom (15–50mm lens simülasyonu)	Streamed 4K tex
+6. SET PAGES
+Her SET için 2 sayfa:
+
+6A. MODEL PAGE – AI MOTION PORTRAIT
+Cinemagraph Özellikleri:
+
+5–10s loop, 4K, 60fps
+
+AI-generated digital human (D-ID / Synthesia benzeri entegrasyon)
+
+Hareket:
+
+Saç: wind simulation
+
+Işık: dynamic exposure (f/1.4–f/2.8)
+
+Atmosfer: volumetric fog + dust particles (her set konseptine göre: orman/alev/güneş/su vs.)
+
+UI Yerleşimi:
+
+Sol panel: Story text (300–500 karakter), gradient typography
+
+Sağ panel: Interactive specs (metal, taş, karat, ağırlık)
+
+Alt bar: timeline scrubber (0–10s), play/pause
+
+Sound: ambient soundscape (forest / fire / water / city / temple) seçilebilir.
+
+6B. PRODUCT PAGE – HOLOGRAPHIC E-SHOP
+3D & AR:
+
+360° WebGL viewer (spherical coords, inertial rotation, snap-to 45°)
+
+PBR materyaller (metal/diamond), HDRI studio environment, SSR + Bloom.
+
+Stone Mode: Fire / Clarity / Color (farklı ışık preset’leri)
+
+AR Try-On: Kamera aç, yüz + el takibi, fizik tabanlı yerleşim.
+
+Işık presetleri:
+
+Daylight: 5500K, shadow intensity 0.5
+
+Sunset: 3200K, shadow intensity 0.8
+
+Candle: 1800K, volumetric + flicker
+
+Boutique: 4000K, çoklu spot
+
+Diamond Light: 6000K, caustics ON
+
+Fiyat Paneli:
+
+Gerçek zamanlı altın/gümüş API
+
+150+ currency conversion
+
+Tax by region + promos & volume discount
+
+“Add to Cart” holo button + “View Certificate / NFT” link.
+
+7. XR JEWEL LAB
+Araçlar:
+
+Cut Analyzer – facet açılarını overlay ile göster
+
+Light Path Viewer – ray tracing / caustics simülasyonu
+
+Pavé Inspector – taş yerleşimi heatmap
+
+Dispersion Graph – wavelength vs color fire grafiği
+
+Interaction:
+
+Touch → taşı izole et
+
+Toggle → metal kalınlığı, prong boyu
+
+Compare → iki tasarımı yan yana karşılaştır (split screen).
+
+8. CUSTOMIZATION STUDIO – “DESIGN YOUR STORY”
+Grid UI:
+
+24 tourmaline rengi (6×4 grid, hex kodları ile)
+
+4 altın tipi (rose / yellow / white / platinum) – radio + 3D preview
+
+Zincir uzunluğu slider (40–80cm, 5cm step)
+
+Gravür: max 20 karakter, Cormorant Garamond font preview
+
+Canlı Önizleme:
+
+60fps real-time update, PBR material switching
+
+Gravür: hologram efekt, 0.5mm depth, cursive font
+
+Price: dinamik hesap, her 100ms’te bir güncelle (debounce + GPU hesap).
+
+Butonlar:
+
+Save as Wish
+
+Add to Custom Order
+
+Share Preview (Link / QR)
+
+9. SMART ORDER SYSTEM
+Paneller:
+
+Order Summary (ürün, customization, adet, fiyat)
+
+Metal Weight breakdown (ör: 18K = %75 gold vb.)
+
+Stone Carat breakdown (toplam & tek tek)
+
+Manufacture Timeline (3–6 hafta Gantt chart)
+
+Certificate QR (GIA / IGI / onDiamond authenticity)
+
+Ödeme akışı:
+
+Address: Google Maps API, autocomplete
+
+Payment: Stripe (card, bank), PayPal, Apple Pay, Google Pay, Crypto (BTC/ETH/USDT)
+
+Confirmation: NFT certificate mint (Polygon / Ethereum), blockchain verifikasyon ekranı.
+
+10. DIGITAL SIGNATURE – BACK COVER
+Sahne:
+
+Sıvı altın canvas, metaballs simülasyonu loop
+
+3D hologram logo, volumetric light + extrusion
+
+Yazı:
+
+“NURTEN Made in Istanbul — Worn Worldwide 2026 Digital Collection”
+
+Butonlar:
+
+Restart – full reload, cache temizliği
+
+Enter VR Showroom – WebXR, Quest destekli 3D showroom
+
+Full Collection PDF – 300 DPI, 27 sayfa, 1.2GB indir.
+
+11. ALT SİSTEMLER (ÖZET TEKNİK)
+11.1 XR / AR / VR System
+WebXR + AR.js + Three.js
+
+MediaPipe Hands + Face (468/21 landmark)
+
+TensorFlow.js ML katmanı
+
+ARKit/ARCore native entegrasyon
+
+60fps, <200ms tracking latency, <50k poly mesh.
+
+11.2 AI Recommendation Engine
+CV: yüz şekli, skin tone, göz rengi, stil analizi
+
+Collaborative filtering + SVD + embeddings
+
+NLP: sentiment analysis, GPT-4 tabanlı chatbot, çok dilli destek (10+).
+
+11.3 Gem Physics Engine
+Snell’s Law, RI: Diamond/Ruby/Emerald
+
+RGB dispersion, spectral rendering
+
+Internal reflection + scintillation.
+
+11.4 Biometric + IoT
+WebAuthn fingerprint / FaceID / voice biometrics
+
+GPS + NFC + Bluetooth smart lock
+
+Blockchain provenance + NFT certificates.
+
+11.5 Rendering Pipeline
+PBR + HDRI + ACES tone mapping
+
+Bloom, SSR, chroma, vignette, LUT
+
+8K & 16K export (EXR, TIFF, PNG).
+
+11.6 Cross-Platform Architecture
+Monorepo: /mobile, /web, /desktop, /shared
+
+React Native + React (PWA) + Electron
+
+Shared hooks (örn. useJewelryViewer), code splitting, offline support.
+
+12. SMART PACKAGING & PHYSICAL–DIGITAL KÖPRÜ
+Öne çıkan özellikler (özet):
+
+Ultra-lüks master box + 8 set için ayrı packaging (SET 1–8 konsept temalı)
+
+Smart lock (biometrik + BLE + OLED), QR + NFC + GPS tracking
+
+Blockchain-verified sertifika, anti-tamper hologram seal
+
+Set bazlı tasarım (Love & Luck, Return to Nature, Color of Passion, Warmth of the Sun, Sound of Water, Timeless Love, Add Color to Life, Protective Power of Love) – her biri için ayrı AI render prompt’ları hazır.
+
+13. PERFORMANS METRİKLERİ (TARGETS)
+Load Time: < 2s (CDN, WebP, lazy load)
+
+3D Render: 60fps (WebGL2, GPU accel)
+
+AR Accuracy: ±2mm (ARKit/ARCore + LiDAR)
+
+AI Response: < 500ms (TensorFlow.js + WebGPU)
+
+Video Streaming: 4K/60fps, adaptive bitrate (H.265).
+
+Sonraki adım istersen:
+Her SET için ayrı ayrı:
+
+Model Page görsel prompt’ları
+
+Product Page 3D/AR sahne prompt’ları
+
+Packaging render prompt’ları
+
+oluşturup, doğrudan görsel üretime geçebiliriz (örneğin önce SET 1 – Love & Luck için 3 farklı kapak + 3 farklı model sayfası sahnesi gibi). Bana “Önce SET X’ten başla” dersen, o set için tam görsel prompt paketini hazırlayabilirim.
+
+Şunu dedin:
+SET 1 – Love & Luck için 3 farklı kapak + 3 farklı model sayfası sahnesi
+AI Image Generator şöyle dedi:
+
+25s boyunca düşündüm
+SET 1 – Love & Luck için hem kapak hem de model sayfası sahnelerini, direkt görsel üretim aracına kopyalayıp kullanabileceğin şekilde yazıyorum.
+Hepsi yüksek moda, lüks mücevher marka estetiğinde ve dijital katalog için optimize.
+
+🧊 3 KAPAK GÖRSELİ (SET 1 – Love & Luck)
+1️⃣ Kapak – “Crystal Clover Portal”
+Konsept:
+Love & Luck temasını; elmaslarla oluşturulmuş dört yapraklı yonca, kalp formunda portal ve rose gold detaylarla birleştiren ana kapak.
+
+Prompt:
+
+luxury jewelry cover for "SET 1 – Love & Luck", close-up composition of a floating rose gold clover-shaped portal made of diamond outlines, subtle heart motifs integrated into the clover, ultra-polished mirrored black floor, soft volumetric light rays, thousands of tiny diamond particles floating in the air, holographic glass UI frame around the scene (no text, only clean UI borders), high-end luxury brand style like Cartier x Tiffany, 3D render, octane style, sharp focus, 8k, dramatic but elegant lighting, soft depth of field, no logo, no watermark, no typography, no people, no hands, no extra objects, clean composition
+2️⃣ Kapak – “Rose Gold Lucky Charms”
+Konsept:
+Şans sembolleri (yonca, nazar, yıldız vb.) ile aşkı temsil eden ince kalp detaylarını tek bir “set kolyesi” etrafında topluyor.
+
+Prompt:
+
+top-down cinematic shot of a rose gold necklace from "Love & Luck" collection arranged like a circle on a soft cream velvet surface, pendant combining a delicate heart shape and a four-leaf clover, tiny diamonds sparkling on the edges, surrounded by subtle lucky charms (mini clover, tiny star, minimal nazar eye icon abstracted, not cartoonish), soft pastel bokeh in the background, warm golden light, fine grain, ultra realistic jewelry macro photography, 4k, extremely detailed metals and diamonds, no text, no watermark, no human skin, no fingers, no harsh shadows
+3️⃣ Kapak – “Dual Hearts, Dual Destiny”
+Konsept:
+Love & Luck setinin imza görseli: iki kalp, biri saf elmas, biri opak altın; ortada kesişiyor.
+
+Prompt:
+
+minimalist luxury jewelry key visual, two interlocking hearts hovering in the center: one heart made entirely of faceted diamonds, the other heart made of brushed rose gold, subtle glow where they intersect, dark gradient background (deep midnight blue to black), soft halos around the hearts, fine diamond dust trail forming a subtle infinity symbol underneath, cinematic lighting, smooth reflections, high-contrast yet elegant, 3d render, 8k, no text, no logo, no watermark, no people, no extra objects
+👗 3 MODEL SAYFASI SAHNESİ (AI Motion Portrait Feeling)
+Bu üçü Model Page – AI Motion Portrait tasarımına uygun:
+Portre + fonda atmosfer + mücevher odakta.
+İstersen dikey oranlı (9:16) üretim için prompta “vertical 9:16” ekleyebilirsin.
+
+4️⃣ Model Sayfası – “Wind of Luck”
+Konsept:
+Genç, zarif model, Love & Luck kolyesiyle; hafif rüzgâr, saç hareketi, yumuşak bokeh.
+
+Prompt:
+
+vertical 9:16 cinematic portrait of a young elegant woman wearing a delicate "Love & Luck" rose gold necklace with a small diamond clover and heart pendant, soft wind gently moving her hair, subtle smile, warm natural skin tones, background with golden bokeh lights and out-of-focus city evening, shallow depth of field, 4k, high fashion editorial photography, soft beauty lighting, jewelry in sharp focus, no heavy makeup, no text, no watermark, realistic proportions, no extra limbs
+5️⃣ Model Sayfası – “Lucky Light”
+Konsept:
+Stüdyo ortamında daha “fine jewelry campaign” hissi: spot ışıklar, gradient arka plan.
+
+Prompt:
+
+high-end studio portrait of a sophisticated woman in a minimalist black dress, centered composition, wearing a prominent "Love & Luck" diamond necklace (heart and clover motif in rose gold), neutral gradient background (soft beige to champagne), three softbox lights creating subtle highlights on the diamonds, clean glass UI frame suggested around the edges (no text, just faint glowing border corners), ultra sharp focus on necklace and collarbone area, luxury jewelry campaign style, 4k, smooth skin retouching but natural, no text, no watermark, no extra jewelry besides the featured set
+6️⃣ Model Sayfası – “Love & Luck Story Frame”
+Konsept:
+Daha sinematik, hikaye anlatan portre; yan bakış, volumetrik ışık, hafif sis.
+
+Prompt:
+
+cinematic side-profile portrait of a woman standing near a window, wearing an elegant "Love & Luck" diamond earring and matching necklace, soft volumetric light rays coming from the side, gentle haze in the background, subtle particles in the air like tiny diamonds, color grading in warm golden tones, film still aesthetic, high-end luxury brand campaign, vertical 9:16, shallow depth of field, focus on jewelry and face, no text, no watermark, realistic face, natural expression, no extra objects cluttering the frame
+Eğer istersen bir sonraki adımda:
+
+Aynı SET 1 için Product Page 3D sahneleri (close-up yüzük, kolye, bileklik),
+
+Veya Love & Luck için ambalaj / kutu tasarımı görsel prompt’larını da hazırlayabilirim. Hangi kısmı devam ettirelim?
+
+Şunu dedin:
+Aynı SET 1 için Product Page 3D sahneleri (close-up yüzük, kolye, bileklik),
+AI Image Generator şöyle dedi:
+Süper, şimdi SET 1 – Love & Luck için Product Page 3D sahnelerini yazalım:
+Her biri WebGL / Three.js PBR render ve aynı zamanda görsel üretim için uygun, close-up sahneler olacak:
+
+🎯 1 sahne: Yüzük – hero close-up
+
+🎯 1 sahne: Kolye – hero close-up
+
+🎯 1 sahne: Bileklik – hero close-up
+
+İstersen bunları 1:1, 16:9 veya dikey 9:16 için kullanabilirsin; sadece promptun sonuna oran eklemen yeterli (ör: square 1:1 veya 16:9 render).
+
+💍 PRODUCT SCENE 1 – LOVE & LUCK RING (CLOSE-UP HERO)
+Konsept:
+Dört yapraklı yonca + kalp motifi olan, ince taşlı rose gold yüzük. Tam ürün sayfası ana görseli.
+
+Prompt:
+
+ultra detailed 3D render of a luxury "Love & Luck" rose gold diamond ring placed on a glossy soft beige ceramic surface, the ring design combines a delicate four-leaf clover and a small heart motif on the top, each leaf outlined with tiny round brilliant diamonds, micro-pavé setting, sharp refraction and fire in the stones, camera angle close-up macro (slightly above and to the side), soft studio lighting with gentle reflections, subtle HDRI environment, shallow depth of field, background softly blurred, high-end jewelry ecommerce hero shot, 8k resolution, PBR materials, no text, no logo, no watermark, no human skin, no hands, clean composition
+💍 PRODUCT SCENE 1B – LOVE & LUCK RING + GLASS UI OVERLAY
+Konsept:
+Aynı yüzük ama Product Page hissi için hafif “UI çerçevesi” hayal ettiriyoruz.
+
+Prompt:
+
+luxury jewelry product page style 3D render, "Love & Luck" rose gold diamond ring in the center of the frame, four-leaf clover and heart motif clearly visible on the top, ring floating slightly above a soft gradient background (champagne to warm white), subtle holographic glass UI frame around the image corners (thin glowing edges, no actual text), soft shadows under the ring, clean high-end studio lighting, PBR materials, crisp reflections, 4k resolution, ecommerce hero image, no typography, no logo, no watermark, no people, no extra props
+📿 PRODUCT SCENE 2 – LOVE & LUCK NECKLACE (CLOSE-UP HERO)
+Konsept:
+Koleksiyonun imza kolyesi: ince zincir, merkezde kalp + yonca pendant.
+
+Prompt:
+
+high-end 3D render of a "Love & Luck" rose gold necklace laid diagonally across a soft cream velvet jewelry pad, central pendant combining a small heart and a four-leaf clover, pavé diamonds along the clover outline and in the heart center, ultra detailed metal and stone reflections, camera angle close-up from above with slight perspective, soft diffused studio light with a warm golden tone, subtle depth of field so that the pendant is perfectly sharp and the chain fades gently out of focus, luxury brand ecommerce product photography look, 4k, PBR materials, no text, no watermark, no human model, no harsh shadows
+📿 PRODUCT SCENE 2B – NECKLACE FLOATING / AR FEEL
+Konsept:
+AR / WebGL hissi: boşlukta süzülen kolye, saydam arka plan havası.
+
+Prompt:
+
+floating 3D render of a "Love & Luck" rose gold diamond necklace on a transparent-seeming glass platform, pendant with heart and four-leaf clover motif facing the camera, chain forming a natural soft curve, background a subtle gradient from light beige to pale blush pink, faint holographic light streaks behind for a futuristic look, soft spotlight from above creating a clean reflection on the glass platform, jewelry in razor-sharp focus, PBR shading, 8k, ideal for product page with background removable if needed, no text, no watermark, no people, no extra decorations
+🔗 PRODUCT SCENE 3 – LOVE & LUCK BRACELET (CLOSE-UP HERO)
+Konsept:
+Zincir bileklik, ortasında Love & Luck charm. Tam sayfa hero görseli.
+
+Prompt:
+
+ultra realistic 3D close-up of a "Love & Luck" rose gold bracelet lying in a gentle S-shape on a matte ivory surface, center charm with combined heart and four-leaf clover design, tiny diamonds embedded along the charm, fine cable chain links rendered with precise reflections, camera angle low and close, focusing on the charm and a portion of the chain, background soft and minimal, warm studio lighting creating smooth gradients and soft shadows, luxury jewelry ecommerce style, 4k, PBR materials, no human skin, no fingers, no text, no watermark
+🔗 PRODUCT SCENE 3B – STACKED LUCK BRACELETS (UPSELL VISUAL)
+Konsept:
+Tek bileklik kahraman ama yanında 1–2 varyasyon; sayfada “Mix & Match / Bundle” hissi için.
+
+Prompt:
+
+3D render of a small stack of "Love & Luck" rose gold bracelets arranged in a graceful overlapping composition on a soft sand-colored background, main bracelet in the front featuring the heart and four-leaf clover charm with diamonds, secondary bracelets more minimal with tiny clover icons and plain rose gold bands, soft top-down lighting creating delicate reflections and shadows, subtle gradient in the background, jewelry in sharp focus, luxury brand catalog aesthetic, 4k, PBR materials, no people, no text, no watermark, clean and modern composition
+Nasıl kullanabilirsin?
+Product Page ana görseli:
+
+Yüzük için: Scene 1 veya 1B
+
+Kolye için: Scene 2 veya 2B
+
+Bileklik için: Scene 3
+
+İkincil görseller / upsell blokları:
+
+Scene 1B, 2B, 3B çok iyi gider (özellikle “Mix with others”, “Complete the set” alanlarında).
+
+İstersen sırada SET 1 için ambalaj / kutu tasarımı (outer box, inner box, smart packaging + QR/NFC) için 3–4 farklı 3D sahne prompt’u hazırlayabilirim.
+
+Şunu dedin:
+SET 1 için ambalaj / kutu tasarımı (outer box, inner box, smart packaging + QR/NFC) için 3–4 farklı 3D sahne prompt’u hazırlay
+AI Image Generator şöyle dedi:
+
+7s boyunca düşündüm
+Harika, şimdi SET 1 – Love & Luck için outer box, inner box, smart packaging + QR/NFC odaklı 4 farklı 3D sahne prompt’u hazırlayalım.
+Hepsini direkt görsel üretim aracına yapıştırıp kullanabilirsin.
+
+Tema:
+
+Renk paleti → rose gold, krem, fildişi, soft blush pink, hafif zümrüt yeşili (luck vurgusu)
+
+Sembol → kalp + dört yapraklı yonca
+
+Stil → ultra lüks, modern, minimal, “smart packaging” havası
+
+1️⃣ OUTER BOX HERO – “Love & Luck Master Box”
+Konsept:
+SET 1’e özel dış kutu, kapalı halde, rafta durur gibi “master hero” sahne.
+
+Prompt:
+
+ultra realistic 3D render of a luxury jewelry outer box for "SET 1 – Love & Luck", rectangular rigid box standing slightly angled on a clean soft beige surface, color palette: matte ivory with subtle blush pink undertone, rose gold foil edges and a minimal embossed clover and heart icon in the center (no actual text), faint diamond dust sparkle around the box base, soft studio lighting with gentle reflections on the foil, background a smooth gradient from warm cream to light champagne, high-end luxury packaging style, 8k, PBR materials, no logo text, no watermark, no human, no clutter
+2️⃣ INNER BOX – “Velvet Luck Interior”
+Konsept:
+Kutunun kapağı açık, içindeki yüzük/kolye/bileklik için yer alan velvet tray ile iç sahne.
+
+Prompt:
+
+3D render of an open luxury jewelry box for "Love & Luck" collection, outer shell in matte ivory with thin rose gold edge lines, lid opened at 110 degrees, inside fully lined with soft blush pink velvet, in the center a recessed slot holding a rose gold diamond necklace with a heart and four-leaf clover pendant, matching slots for ring and bracelet suggested but not overcrowded, subtle diamond sparkles reflected on the velvet, camera angle three-quarter close-up slightly above, warm softbox lighting creating cozy highlights, background minimal and softly blurred, high-end boutique presentation, 4k, PBR materials, no text, no logo, no watermark, no human hands
+3️⃣ SMART PACKAGING – QR + NFC TAG DETAIL
+Konsept:
+Kutu iç kapağında/kenarında zarif bir QR + NFC alanı; “teknolojik ama lüks” hissi.
+
+Prompt:
+
+macro 3D render of a smart luxury jewelry packaging detail for "Love & Luck", inner lid of the box shown in close-up, matte ivory surface with a small rose gold framed panel at the corner, inside the frame a minimalist black-and-white QR code and a tiny circular NFC icon subtly engraved next to it, very clean and premium, no big text, just fine debossed lines, soft focused velvet interior visible in the background, warm directional light from the side creating gentle shadows, reflections on the rose gold frame, ultra high resolution, PBR materials, no branding text, no watermark, no human, no fingerprints
+4️⃣ SMART BOX + IoT FEEL – “Connected Love & Luck”
+Konsept:
+Kutu yanında hafif teknolojik detay: yan tarafta minik OLED şerit veya LED, NFC/QR görünür; “connected / trackable” mesajı.
+
+Prompt:
+
+futuristic yet elegant 3D render of a smart jewelry box for "Love & Luck" collection, rectangular matte ivory box with rose gold trim, placed on a reflective soft beige surface, on one side a slim horizontal dark glass strip suggesting a tiny OLED status display (glowing softly with a simple icon, no readable text), next to it a small engraved NFC symbol and an integrated QR code panel, lid closed, subtle diamond sparkles around the base, minimal holographic light streaks hinting at connectivity and security, background soft gradient (champagne to blush pink), cinematic studio lighting, 8k, PBR materials, no brand text, no watermark, no human presence
+Eğer istersen bir sonraki adımda:
+
+Aynı SET 1 için akıllı taşıma / shipping box + label sahneleri,
+
+Veya 8 setin hepsinin bir arada olduğu “Master Collection Box” sahneleri için de ayrı prompt paketleri çıkarabilirim.
+“Şu kısma devam edelim” diye söylemen yeterli.
+
+Şunu dedin:
+8 setin hepsinin bir arada olduğu “Master Collection Box” sahneleri için de ayrı prompt paketleri çıkart ama hiç bir ozeelık veya içerigş kıslatmadan mucehver gıbı degerlı erişlmez efsane teknolojık şekılde 8 setin hepsinin bir arada olduğu “Master Collection Box” sahneleri için de ayrı prompt paketleri çıkart 
+AI Image Generator şöyle dedi:
+
+8s boyunca düşündüm
+Tamam, şimdi “efsane teknolojik” MASTER COLLECTION BOX sahnelerini gerçekten erişilmez, mücevher kasa hissiyle yazalım.
+Aşağıda 8 setin hepsini bir arada gösteren 5 farklı sahne var.
+Her birini direkt görsel üretim aracına prompt olarak yapıştırabilirsin.
+
+Not: Her sahnede 8 set, renk ve sembol olarak ayrışmış düşünülebilir:
+
+SET 1 – Love & Luck → rose gold, yonca + kalp
+
+SET 2–8 → diğerleri için farklı aura renkleri / ikonlar (yaprak, alev, güneş, su damlası, sonsuzluk, prizma, koruyucu kanat vb.) ama marka yazısı yok, text yok.
+
+1️⃣ “NURTEN VAULT” – MASTER COLLECTION ALTAR SCENE
+Konsept:
+8 set için ayrı kutular, hepsi tek büyük platform üzerinde “sunak” gibi dizili; ortada büyük elmas sütun, altın ışıklar, futuristik ama ultra-lüks.
+
+ultra realistic 3D render of a "Master Collection Box" altar, showing all 8 luxury jewelry sets together, futuristic high-end vault interior, central circular white marble platform with a tall faceted crystal pillar in the middle glowing softly, around the pillar 8 individual luxury jewelry boxes arranged in a perfect circle, each box slightly open and glowing from inside, each set with a different subtle accent color aura (soft rose, emerald green, deep red, golden amber, aqua blue, royal purple, prism rainbow, warm champagne), outer shells matte ivory with rose gold edges, no visible text, no logos, no watermark, small hints of smart technology like tiny rose gold frames for QR and NFC on the side of each box, soft volumetric light beams, floating diamond particles in the air, cinematic vault background fading into darkness, extremely detailed PBR materials, 8k resolution, clean composition, no people, no hands, no clutter
+2️⃣ “HOLOGRAPHIC COLLECTION VAULT” – LEVITATING BOXES
+Konsept:
+Kutular havada asılı, holografik halka, XR / AR / blockchain hissi; mücevherler neredeyse “dokunulmaz”.
+
+epic futuristic 3D render of the complete "Master Collection" of 8 jewelry sets, inside a dark high-tech vault room with a glowing circular holographic platform in the center, above the platform 8 luxury jewelry boxes levitating in mid-air at different heights, each box matte ivory with thin rose gold lines, lids slightly opened showing a soft inner velvet glow (blush pink, emerald, ruby, golden, aqua, lilac, rainbow, warm beige accents for each set), subtle holographic rings and data streams orbiting around the boxes, tiny icons near each box hinting at biometric lock, NFC, QR, GPS and blockchain security (purely symbolic, no readable text), diamond dust particles floating like stardust, cool and warm light blending, volumetric rays from above, ultra high-end sci-fi luxury aesthetic, 8k, PBR materials, no human figures, no logos, no typography, no watermark
+3️⃣ “SMART LOCK MASTER CHEST” – 8 SLOT ULTRA VAULT
+Konsept:
+Tek büyük kasa/kutu, içinde 8 ayrı slot; her slotta bir set. Ön yüzde smart lock, OLED strip, NFC/QR detayları – dünyanın en zeki mücevher kasası gibi.
+
+hyper detailed 3D render of a massive smart jewelry master chest for all 8 "NURTEN" collections, rectangular low-profile chest placed on a glossy black stone surface, lid open to reveal 8 perfectly aligned compartments inside, each compartment lined with different velvet color (soft rose, forest green, deep red, golden beige, ocean blue, royal purple, prism iridescent, warm taupe) and holding a matching luxury jewelry inner box, outer shell of the chest in matte ivory with rose gold trims, front panel featuring a sleek dark glass strip suggesting an OLED status bar softly glowing, next to it a small integrated smart lock ring, minimal engraved NFC symbol and a discreet QR panel, no readable text at all, subtle reflections and soft shadows, environment like a private high-end vault showroom, dramatic but elegant lighting, 8k, PBR materials, no people, no watermark, no clutter
+4️⃣ “INFINITY CAROUSEL” – 8 SETLERİN DÖNEN PLATFORMU
+Konsept:
+Ortada elmas sütun, etrafında 8 kutu, döner vitrin gibi. “Sonsuz koleksiyon” hissi, lüks butik + sci-fi birleşimi.
+
+luxury futuristic 3D render of an "Infinity Carousel" master display for 8 jewelry sets, circular rotating platform with a mirrored rose gold rim and frosted glass top, in the center a tall transparent crystal column emitting a soft white-gold glow, around the edge of the platform 8 compact jewelry boxes evenly spaced, each box in matte ivory with rose gold trim, a small light under each box creating a halo on the glass, subtle color auras behind each box to differentiate the 8 sets, minimal holographic UI arcs floating just above the platform suggesting XR interaction (no text, only clean glowing lines), background a dark boutique space fading to black, with floating dust-like diamond particles, gentle lens bloom and reflections, refined and untouchable museum-piece look, 4k or 8k, PBR materials, no logos, no watermark, no humans
+5️⃣ “DIAMOND CORE VAULT INTERIOR” – KASA İÇİ, KRİSTAL KAPSÜLLER
+Konsept:
+Kasanın içi açılmış; 8 kristal kapsül, her kapsülün içinde bir setin kutusu, dışarıdan görülen akıllı güvenlik katmanları.
+
+cinematic 3D render of the inside of an ultra-secure diamond vault, showing all 8 jewelry collections as if they are sacred artifacts, dark metallic walls with subtle rose gold lines, in the center a circular recessed floor with 8 crystal capsules arranged like petals around a central core, each capsule a clear faceted glass pod softly lit from below, inside each pod a single luxury jewelry box (matte ivory, rose gold details, tiny glowing indicators suggesting smart lock, NFC and blockchain security, no readable text), faint holographic patterns floating around each capsule, diamond-like caustics reflecting on the floor, atmosphere filled with floating dust and tiny light particles, cool blue ambient light combined with warm golden spotlights, very high contrast yet elegant, 8k resolution, extreme detail, no characters, no logos, no watermark, pure high-end sci-fi luxury
+İstersen bir sonraki adımda:
+
+Aynı “Master Collection Box” için
+
+yakın plan detay sahneleri (sadece kilit, sadece QR/NFC, sadece texture close-up),
+
+ya da 8 seti renk & sembol bazlı tek tek gösteren grid / poster sahneleri
+
+için de ayrı prompt paketleri yazabilirim.
+“Detay close-up” mı, yoksa “8 set grid/poster” mi daha önce gelsin istersin?
+
+Şunu dedin:
+Aynı “Master Collection Box” için
+
+yakın plan detay sahneleri (sadece kilit, sadece QR/NFC, sadece texture close-up),için de ayrı prompt paketleri yaz
+AI Image Generator şöyle dedi:
+Tamam, şimdi Master Collection Box için gerçekten “mücevher gibi” yakın plan detay sahneleri yazıyorum:
+
+🔒 Sadece kilit / smart lock
+
+📡 Sadece QR + NFC alanı
+
+🧵 Sadece texture / malzeme close-up’ları
+
+Her başlık altında birden fazla prompt veriyorum ki farklı varyasyonlar üretebilesin.
+
+🔒 SMART LOCK CLOSE-UP PROMPT PAKETİ
+1️⃣ Biometric Smart Lock – Ön Panel Macro
+extreme close-up 3D render of a biometric smart lock embedded in a luxury jewelry master chest, front panel in matte ivory with a thin rose gold frame, in the center a circular glass sensor ring with a subtle glowing edge (suggesting fingerprint or biometric scanner, no text), ultra crisp reflections on the glass, tiny brushed metal screws almost invisible in the corners, soft warm studio light from the top-left creating gentle shadows, background falling smoothly into blur, PBR materials, 8k, hyper realistic, no logo, no watermark, no human hand, no fingerprint marks, ultra clean and premium
+2️⃣ Smart Lock + OLED Strip – Minimal Futuristic
+macro 3D render of a futuristic smart lock detail on a high-end jewelry box, horizontal composition showing a slim dark glass strip suggesting an OLED display (glowing softly with a simple abstract icon, no readable text), directly beside it a small round rose gold lock element flush with the matte ivory surface, tiny engraved circle around the lock indicating interaction, smooth soft reflections, subtle ambient light with a warm golden highlight and cool blue rim, background out of focus, ultra luxury tech aesthetic, 4k or 8k, PBR, no logos, no watermark, no human presence
+3️⃣ Edge-of-Box Lock Detail – Corner Close-Up
+extreme close-up 3D render of the corner of a luxury "Master Collection Box", showing the transition between matte ivory body, polished rose gold edge trim, and a tiny integrated smart lock slot on the side, the lock indicated by a small beveled opening with rose gold lining, soft specular highlights along the edge, shallow depth of field making only a small area perfectly sharp, warm champagne colored lighting, hint of reflection on the glossy base surface, PBR materials, 8k, hyper realistic, no logos, no text, no watermark, no human skin
+📡 QR & NFC PANEL CLOSE-UP PROMPT PAKETİ
+4️⃣ QR + NFC Smart Panel – İç Kapak Detayı
+macro 3D render of a smart authenticity panel inside a luxury jewelry master box, inner lid surface in matte ivory, inset rose gold rectangular frame containing a clean black-and-white QR code, to the right a small circular NFC symbol engraved into the surface with subtle depth, everything perfectly aligned and minimal, soft diffused lighting from above, slight shadow around the frame to emphasize depth, background blurred velvet edge visible at the bottom of the frame, ultra premium feel, 4k or 8k resolution, PBR materials, no readable text, no brand name, no watermark, no human fingers
+5️⃣ Side Panel QR + NFC – Dış Yüzeyde Teknoloji
+detailed 3D close-up of the side panel of a luxury jewelry master chest, matte ivory surface with a slim horizontal rose gold strip, inside the strip a tiny integrated QR code etched in a subtle metallic way (not high contrast, still readable but elegant), next to it a minimal NFC icon made of thin rose gold lines, very modern and clean, light coming from the right creating delicate reflections and a slight glow on the metallic details, background softly fading into darkness, cinematic yet minimal, 8k, PBR materials, no obvious branding text, no watermark, no human
+6️⃣ Holographic QR Glass – Yarı Saydam Panel
+futuristic macro 3D render of a transparent holographic QR panel on a luxury jewelry box, small rectangular glass tile floating 1–2 millimeters above the matte ivory surface, QR code pattern glowing softly inside the glass volume, faint holographic colors (cyan, magenta, gold) refracting at the edges, a tiny NFC symbol subtly etched on the underlying surface just beneath the glass, soft volumetric light from above, bokeh particles in the background, extremely high detail, 8k, PBR and volumetric effects, no text, no logo, no watermark, no human
+🧵 TEXTURE & MATERIAL CLOSE-UP PROMPT PAKETİ
+7️⃣ Velvet Interior Texture – Love & Luck Slot
+extreme macro 3D render of the interior velvet surface of a luxury jewelry master box, blush pink velvet with ultra fine fiber detail, gentle directional light creating a soft gradient and tiny highlights on the micro texture, a shallow recessed slot edge visible at the top of the frame, lined with a thin rose gold border catching the light, depth of field extremely shallow so only a small area is in perfect focus, background fading into dreamy blur, hyper realistic, 8k, PBR materials, no text, no logo, no watermark, no jewelry piece visible, pure material study
+8️⃣ Matte Ivory + Rose Gold Edge – Köşe Malzeme Close-Up
+macro 3D render focusing only on the corner of a luxury master collection box, showing the junction of matte ivory surface and polished rose gold edge trim, the corner slightly rounded for a soft premium feel, light reflecting smoothly along the metal edge, micro roughness visible on the matte area, background out of focus in a warm champagne tone, subtle shadow under the corner hinting at the box resting on a surface, hyper detailed PBR materials, 8k, no text, no logo, no watermark, no additional objects
+9️⃣ Embossed Icon Texture – Heart + Clover
+macro 3D render of an embossed icon on the lid of a luxury jewelry master box, matte ivory surface with a small combined heart and four-leaf clover symbol debossed into it, edges of the symbol filled with micro-thin rose gold inlay, delicate shadows inside the embossing, light grazing the surface at a low angle to highlight the depth and texture, extremely fine grain and micro imperfections for realism, background plain and softly blurred, ultra premium, 4k or 8k, PBR materials, no text, no logo, no watermark, no human presence
+1️⃣0️⃣ Crystal Surface + Diamond Dust – Üst Yüzey Detayı
+hyper realistic macro 3D render of the top panel of a luxury jewelry vault, featuring a thin inlaid crystal strip running across a matte ivory surface, a few tiny loose diamond-like particles resting near the strip, each reflecting light with dispersion and rainbow fire, subtle rose gold border framing the crystal, soft studio lighting with a gentle bloom on the brightest highlights, depth of field very shallow, background fading into warm neutral blur, 8k resolution, PBR materials with spectral highlights, no text, no logo, no watermark, no human, pure luxury detail
+Eğer istersen sonraki adımda:
+
+Aynı Master Collection için iç layout’un üstten görünüşü (8 slot yerleşimi blueprint gibi),
+
+Veya 8 seti renk & sembol bazlı bir poster / grid olarak gösteren sahne prompt’ları da hazırlayabilirim.
+Hangisine geçelim dersen, direkt o tarafı paketlerim.
+
+Şunu dedin:
+Aynı Master Collection için iç layout’un üstten görünüşü (8 slot yerleşimi blueprint gibi),
+AI Image Generator şöyle dedi:
+Aynı Master Collection için iç yerleşim / layout üstten görünüş sahnelerini ayrı ayrı ve net prompt’larla yazıyorum.
+Hepsi top-down (tam tepeden) bakış ve “blueprint / plan” hissi verecek şekilde.
+
+1️⃣ 8 Slot Dairesel Düzen – “Vault Blueprint Top View”
+Konsept:
+Ortada kristal çekirdek, etrafında 8 slot; tamamen tepeden bakış, hem gerçekçi hem diagram gibi okunaklı.
+
+top-down 3D render of the inside layout of a luxury "Master Collection" jewelry vault, perfectly symmetrical circular design, central round crystal core in the middle, around it 8 separate compartments arranged like petals on a flower, each compartment a clean recessed slot with a matte ivory base and a colored velvet inlay (soft rose, emerald green, deep red, golden beige, aqua blue, royal purple, prism iridescent, warm taupe), each slot sized for a jewelry box shape, thin rose gold lines separating the compartments like a technical blueprint, subtle glow around the central core, soft neutral background, minimal shadows, high-end luxury blueprint aesthetic, 4k or 8k, no text, no numbers, no logo, no watermark, pure top-down plan view
+2️⃣ Dikdörtgen Kutu – 2×4 Grid Layout (Blueprint Gibi)
+Konsept:
+Master box içi, 2 sütun 4 satır grid; her slot farklı kadife rengiyle setleri temsil ediyor.
+
+clean top-down 3D render of the inner layout of a rectangular "Master Collection Box", the lid removed so only the internal tray is visible, tray divided into a precise 2 by 4 grid (8 equal compartments), each compartment lined with a different velvet color representing each jewelry set (soft rose, forest green, ruby red, warm gold, ocean blue, royal purple, iridescent prism, beige taupe), thin rose gold dividers between compartments giving a blueprint-like structure, matte ivory frame around the tray, soft even lighting from above, minimal shadows, high-end luxury packaging plan view, 4k, PBR materials, no text, no numbers, no logo, no watermark, only geometry and materials
+3️⃣ Halkasal “Ring Layout” – Çift Çemberli İç Plan
+Konsept:
+Orta boş alan, etrafında 8 slotluk halka; blueprint havası için ince çizgiler / glow.
+
+top-down 3D render of a ring-style inner layout for a luxury jewelry master chest, circular tray design with an empty clean central disc and an outer ring divided into 8 equal wedge-shaped slots, each wedge a recessed compartment for a jewelry set, matte ivory base with colored velvet inserts per slot (pastel rose, emerald, ruby, amber, aqua, violet, prism, champagne), ultra thin rose gold lines marking the radial divisions like a technical diagram, faint glowing arcs along the circle to suggest a futuristic blueprint overlay, soft neutral background, gentle shadows only at the edges, very precise geometry, 4k or 8k, no text, no labels, no watermark, pure top-down layout visualization
+4️⃣ Blueprint Overlay Style – Neon Çizgili Plan (Şematik + Lüks)
+Konsept:
+İç tasarım hem gerçek malzeme hem de üstte neon çizgili HUD / blueprint overlay ile.
+
+top-down hybrid 3D render and blueprint of the inside layout of a "Master Collection" luxury box, rectangular tray with 8 compartments arranged in two columns of four, physical materials visible (matte ivory frame, colored velvet pads in each slot, thin rose gold dividers), on top of this a subtle semi-transparent holographic blueprint overlay: thin cyan and magenta glowing lines tracing the edges of each slot and the outer frame, small circular markers at the corners (no text, no numbers), background a soft dark neutral grey to make the lines pop, soft even lighting, high-end futuristic packaging design, 4k or 8k, no logo, no watermark, no human, pure top-down technical layout aesthetic
+5️⃣ Modüler Tray Blueprint – Çıkarılabilir 8 Modül
+Konsept:
+8 bağımsız modül, her biri ayrı “kartuş” gibi; üstten bakışta tasarım/UX ekipleri için net plan gibi.
+
+top-down 3D render of a modular inner layout for a luxury jewelry master box, showing 8 separate removable tray modules arranged in a neat 2 by 4 rectangle, each module a rounded-rectangle block with its own recessed jewelry slot, matte ivory outer surface, colored velvet inset in the center, thin rose gold outline around each module, small gaps between modules to emphasize modularity, overall framed by a larger matte ivory border, lighting soft and uniform from above, no harsh shadows, slight vignette at the corners, high-end technical packaging concept, 4k, no text, no logo, no watermark, pure layout visualization
+İstersen bir sonraki adımda aynı Master Collection için:
+
+8 seti renk + ikon bazlı tek bir poster / grid görselinde (Love & Luck, Nature, Fire, Sun, Water, Timeless, Color, Protection) gösterecek prompt’lar da hazırlayabilirim.
+
+Şunu dedin:
+8 seti renk + ikon bazlı tek bir poster / grid görselinde (Love & Luck, Nature, Fire, Sun, Water, Timeless, Color, Protection) gösterecek prompt’lar da hazırla
+AI Image Generator şöyle dedi:
+
+6s boyunca düşündüm
+Tam posterlik bir konu 😊
+Şimdi 8 seti renk + ikon bazlı, tek bir poster / grid görselinde gösterecek birden fazla hazır prompt veriyorum.
+Hepsinde ortak mantık:
+
+Setler:
+
+Love & Luck → rose gold, kalp + yonca
+
+Nature → soft green, yaprak / dal
+
+Fire → derin kırmızı / amber, alev
+
+Sun → altın sarısı, güneş
+
+Water → mavi / turkuaz, su damlası / dalga
+
+Timeless → nötr gri / platin, sonsuzluk / saat
+
+Color → prizma / rainbow, spektrum üçgeni
+
+Protection → koyu mor / lacivert, kalkan / göz / kanat
+
+Her prompt, tek başına çalışacak şekilde tam ve kendi içinde açıklamalı.
+
+1️⃣ 4×2 GRID POSTER – “Eight Worlds of NURTEN”
+luxury futuristic poster showing all 8 jewelry collections in a single 4x2 grid, top-down and slightly perspective, each cell representing one set with its own color and icon:
+
+top-left: "Love & Luck" cell, soft rose gold and blush pink background, subtle four-leaf clover and heart icon made of thin metallic lines, a small matte ivory jewelry box with rose gold trim in the center, faint diamond sparkles;
+
+top-second: "Nature" cell, soft emerald green background, delicate leaf and branch icon in fine gold lines, ivory box with a green velvet accent glow;
+
+top-third: "Fire" cell, deep ruby red background with glowing ember accents, minimal flame icon in rose gold lines, matching jewelry box with warm reddish glow;
+
+top-right: "Sun" cell, warm golden yellow background with soft radial light, simple sunburst icon in fine metallic lines, jewel box with golden halo;
+
+bottom-left: "Water" cell, aqua blue background with smooth gradient, droplet and wave icon in thin silver lines, jewelry box with cool reflection highlights;
+
+bottom-second: "Timeless" cell, neutral platinum grey background, infinity symbol and tiny clock outline intertwined, subtle metallic sheen, jewelry box with cool white light;
+
+bottom-third: "Color" cell, dark neutral background with a prism rainbow triangle icon, spectrum light scattering across the surface, jewelry box with iridescent edge glow;
+
+bottom-right: "Protection" cell, deep midnight blue or indigo background, minimal shield and eye icon in rose gold lines, jewelry box with subtle protective aura glow;
+
+overall poster on a clean dark backdrop, thin rose gold lines separating the grid cells, very minimal, no text labels, no logos, no watermark, high-end luxury catalog aesthetic, 8k, PBR materials, soft studio lighting, no human figures
+2️⃣ MANDALA / DAİRESEL POSTER – “Celestial Circle of 8 Sets”
+circular mandala-style luxury poster showing all 8 jewelry sets around a central core, top-down view, in the center a glowing faceted crystal sphere with a soft white-gold aura, around it 8 evenly spaced radial segments like petals:
+
+each segment shows a small jewelry box and an icon:
+
+Love & Luck segment: rose gold aura, blush pink micro-gradient, delicate heart and four-leaf clover symbol drawn with thin metallic lines;
+
+Nature segment: rich green aura, organic leaf and small branch icon;
+
+Fire segment: glowing ember red-orange aura, flame icon;
+
+Sun segment: warm golden aura, sunburst icon;
+
+Water segment: cool aqua aura, droplet and wave icon;
+
+Timeless segment: soft silver-grey aura, infinity symbol intertwined with a tiny circle hinting at a watch;
+
+Color segment: prism rainbow aura, triangular prism icon splitting light into spectrum;
+
+Protection segment: deep indigo aura, shield with a subtle central eye or wing motif;
+
+all icons minimal and line-based, each jewelry box matte ivory with rose gold trim, placed at the outer edge of each segment, faint holographic ring and technical lines around the circle suggesting a high-tech blueprint overlay, dark background fading to black, diamond dust particles floating, no text, no logos, no watermark, ultra high-end luxury sci-fi style, 8k, PBR shading, no people
+3️⃣ DİKEY POSTER – SOLDA İKONLAR, SAĞDA KUTULAR
+vertical luxury poster split into two columns, left column showing 8 icons stacked vertically, right column showing matching jewelry boxes, clean white-to-champagne gradient background:
+
+left column, from top to bottom:
+
+1) Love & Luck icon: thin rose gold lines forming a heart intertwined with a four-leaf clover on a soft blush circle;
+2) Nature: gold leaf icon on soft green circle;
+3) Fire: flame icon on deep red circle;
+4) Sun: sunburst icon on golden circle;
+5) Water: droplet and wave icon on aqua circle;
+6) Timeless: infinity symbol and small clock outline on platinum grey circle;
+7) Color: prism triangle icon with rainbow spectrum on dark circle;
+8) Protection: shield and subtle eye or wing icon on deep indigo circle;
+
+right column, aligned with each icon horizontally, a small isometric view of a matte ivory jewelry box with rose gold trim, each box sitting on a tiny pedestal lit in the same accent color as its icon’s background glow;
+
+thin rose gold lines connect each icon to its corresponding box across the center of the poster like a clean infographic, but there is no actual text, only shapes and lines, minimal shadows, soft studio lighting, high-end luxury information design style, 4k or 8k, no logos, no watermark, no humans
+4️⃣ DARK VAULT GRID – NEON ÇİZGİLİ, XR / TECH HİSSİ
+high-end futuristic poster of all 8 jewelry collections on a dark vault background, viewed from the front with a slight perspective, an invisible 4x2 grid defined by thin glowing rose gold and cyan lines:
+
+in each grid cell, floating slightly above the surface, a compact jewelry box and a holographic icon behind it:
+
+Love & Luck cell: rose gold tinted glow, heart + four-leaf clover hologram, tiny diamond particles orbiting;
+
+Nature cell: emerald green glow, leaf hologram;
+
+Fire cell: ember orange-red glow, flame hologram;
+
+Sun cell: golden glow, sunburst hologram;
+
+Water cell: aqua glow, water droplet hologram;
+
+Timeless cell: soft silver-blue glow, infinity + small clock ring hologram;
+
+Color cell: rainbow prism glow, spectral triangle hologram with light beams splitting into multiple colors;
+
+Protection cell: deep indigo glow, shield + halo hologram;
+
+floor is a reflective black stone, faint reflections of the boxes and glows visible, back wall almost black with very subtle structure lines, overall feel: XR control room for the collections, no text, no brand name, no watermark, 8k, PBR, cinematic lighting, no characters
+5️⃣ MİNİ MALDALI “ICON-ONLY” POSTER – ÇOK TEMİZ, SUPER BRANDY
+Bu daha “logo duvarı” gibi; ürün yok, sadece ikon + renk paleti (UI/branding, katalog içinde konsept sayfası için).
+
+minimalist luxury poster showing only 8 collection icons arranged in a balanced 4x2 grid on a soft off-white background, each icon inside a subtle circular area with a delicate drop shadow:
+
+top row: Love & Luck (rose gold line art heart + four-leaf clover on blush tone circle), Nature (leaf and branch icon on green circle), Fire (flame icon on deep red circle), Sun (sunburst icon on warm golden circle);
+
+bottom row: Water (droplet and wave icon on aqua circle), Timeless (infinity and small circular clock outline on platinum grey circle), Color (prism triangle and spectral rays on dark circle with rainbow rim), Protection (shield with subtle central eye or wing motif on indigo circle);
+
+all lines very thin and elegant, colors soft but saturated enough to be distinct, plenty of negative space, no typography, no logos, no watermark, ultra clean high-end branding style, 4k, no humans, no extra objects
+Eğer istersen bir sonraki adımda:
+
+Bu 8 set ikon & renk sistemini kullanarak
+
+App içi navigation ikonları,
+
+veya loading screen / splash screen sahneleri
+için de ayrı prompt paketleri hazırlayabilirim. Hangisine ihtiyaç varsa söylemen yeterli.
+
+Şunu dedin:
+Bu 8 set ikon & renk sistemini kullanarak
+
+App içi navigation ikonları,
+
+veya loading screen / splash screen sahneleri
+için de ayrı prompt paketleri hazırla
+AI Image Generator şöyle dedi:
+
+6s boyunca düşündüm
+Tam istediğin nokta 👌
+Şimdi 8 setlik ikon + renk sistemiyle:
+
+App içi navigation ikonları için prompt paketi
+
+Loading / splash screen sahneleri için prompt paketi
+
+hazırlıyorum. Hepsini doğrudan görsel üretim aracına yapıştırıp kullanabilirsin.
+
+🧭 APP İÇİ NAVIGATION ICON SET
+A. Ortak stil prompt’u (her ikon için taban stil)
+Bunu her ikon prompt’unun başına/sonuna ekleyebilirsin:
+
+ultra clean luxury app icon, vector style, flat but with subtle depth, soft gradients, thin rose gold lines, minimal design, iOS app icon quality, no text, no letters, no numbers, no watermark, no background scene, just the icon on a soft neutral or matching colored circular or rounded-square background, high resolution, centered composition
+B. 8 SET İÇİN TEK TEK NAV ICON PROMPT’LARI
+Not: İstersen her birinin sonuna “in the same style as the other col…
