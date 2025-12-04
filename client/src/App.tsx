@@ -8,6 +8,7 @@ import IntroPage from "@/pages/IntroPage";
 import PortalPage from "@/pages/PortalPage";
 import SetPage from "@/pages/SetPage";
 import CustomizationStudio from "@/pages/CustomizationStudio";
+import QuantumAvatar from "@/components/QuantumAvatar";
 
 function Router() {
   return (
@@ -27,6 +28,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <QuantumAvatar />
       </TooltipProvider>
     </QueryClientProvider>
   );

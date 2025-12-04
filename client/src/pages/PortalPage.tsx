@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import roseGoldPortal from '@assets/generated_images/abstract_rose_gold_liquid_metal_portal.png';
-import AIAvatar from '@/components/AIAvatar';
 
 export default function PortalPage() {
   const [_, setLocation] = useLocation();
@@ -68,9 +67,6 @@ export default function PortalPage() {
           );
         })}
       </div>
-
-      {/* AI Avatar */}
-      <AIAvatar />
     </div>
   );
 }
