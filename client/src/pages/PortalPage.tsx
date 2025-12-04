@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import roseGoldPortal from '@assets/generated_images/abstract_rose_gold_liquid_metal_portal.png';
+import AIAvatar from '@/components/AIAvatar';
 
 export default function PortalPage() {
   const [_, setLocation] = useLocation();
@@ -40,8 +41,6 @@ export default function PortalPage() {
       {/* Orbiting Sets */}
       <div className="absolute inset-0 z-20 pointer-events-none">
         {sets.map((set) => {
-          // Calculate position on a circle
-          // We'll use CSS transforms for the rotation to keep it simple and performant
           return (
             <div 
               key={set.id}
@@ -69,6 +68,9 @@ export default function PortalPage() {
           );
         })}
       </div>
+
+      {/* AI Avatar */}
+      <AIAvatar />
     </div>
   );
 }
